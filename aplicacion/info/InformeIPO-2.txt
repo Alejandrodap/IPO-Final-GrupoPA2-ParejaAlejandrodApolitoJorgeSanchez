@@ -1,0 +1,94 @@
+INFORME NEEDFINDING FASE II: ANÁLISIS DE NECESIDADES
+SOBRE EL ESTADO Y MANTENIMIENTO DEL COCHE:
+Autores: Jorge Sánchez Hernández y Alejandro d’Apolito Trancón
+
+
+1.INTRODUCCIÓN
+
+El objetivo de esta fase de Needfing ha sido comprender las necesidades y preocupaciones
+reales de los usuarios en relación con el coste y mantenimiento de sus vehículos. Hemos
+buscado identificar problemas reales con el propósito de encontrarles una solución
+tecnológica. Con este fin hemos realizado una encuesta mediante un formulario online
+(Google).
+
+Durante este proceso hemos extraído la información de 24 sujetos diferentes. Hemos
+combinado preguntas cerradas para obtener estadísticas, con preguntas abiertas para ganar
+información de valor más personal. Hemos estructurado la encuesta alrededor de las
+experiencias (principalmente negativas) de los usuarios. Nos hemos centrado en la ITV, la
+compraventa de coches y las reparaciones. Hemos procurado seguir las recomendaciones de
+clase en la medida de los posible para distinguir necesidades y soluciones.
+
+
+
+
+2. ANALISIS DE DATOS Y PRINCIPALES HALLAZGOS:
+
+A continuación, vamos a mostrar los datos más relevantes extraídos de las preguntas que
+hemos llevado a cabo.
+
+
+
+   -   Perfil del encuestado: La mayoría de los encuestados se encuentra en el rango de edad
+       18-25 años. Es cierto que muchos tienen carnet de conducir (o tienen intención de
+       obtenerlo. Una gran parte no tiene coche propio y depende del vehículo familiar. El
+       interés por los coches es bastante variado.
+
+
+
+   -   Primera conclusión: La ITV es una fuente de estrés y problemas para muchas
+       personas. Tanto las que ya lo han sufrido como las que aún no. Como curiosidad el
+       motivo de rechazo que más se mencionó fueron problemas por el mal estado del
+       coche debido a su antigüedad.
+-   Segunda conclusión: Muchas personas han tenido que reparar su coche y esto supone
+    un gran problema en la mayoría de las personas debido al ajustado presupuesto sobre
+    todo de los jóvenes.
+       -   Tercera conclusión: Es un hecho que el formulario refleja que a la gran mayoría
+           de las personas les parecerían útiles las funciones de lo que ofrecemos.
+           Consecuentemente, la gran mayoría de las personas utilizarían la aplicación. Sin
+           embargo, ocurre una contradicción clásica entre lo que la gente dice que quiere y
+           lo que realmente están dispuestas a pagar por ello.
+           Hay un 66% de las personas que no estarían dispuestas a pagar nada por estas
+           funcionalidades.
+
+
+
+
+INFORME ELEVATOR PITCH FASE II
+
+Después de llevar a cabo el needfinding hemos concluido que nuestro proyecto se centrará en
+un analizador de vehículos con IA integrada. Para realizar nuestro elevator Pitch hemos
+utilizado como herramienta principal la inteligencia artificial de OpenAI , modelo que utiliza
+el plan de ChatGpt gratuito.
+Hemos empezado con un promt inicial: “Contexto: Me encuentro en mi asignatura de la
+universidad interacción persona-ordenador, estamos realizando una práctica de elevator pitch
+y necesito llevar a cabo un discurso sobre mi producto. Mi producto es un analizador de
+vehículos que incluye inteligencia artificial y que puede llevar a cabo funcionalidades como
+detectar si el coche aprobará la ITV, que arreglos puede necesitar, si ha tenido accidentes,
+precio en el mercado.... Realízame el speech de unos 30 s- 1 min”
+
+La respuesta que nos dio nos gustó, pero se podía mejorar. A través de distintas mejoras,
+tanto con otros pequeños promts como a mano, lo hemos depurado. Algunos de los promts
+era que tuviera una introducción con más “hook”, que tuviera más capacidad de retención de
+audiencia y que el final dejara más en huella en el oyente.
+Finalmente, el discurso final que he obtenido:
+
+
+
+Hoy en día muchas personas no conocen realmente el estado de su coche. No saben si su
+vehículo tiene problemas ocultos, cuánto vale realmente o cuánto podrían costar las
+reparaciones hasta que aparece una avería o un gasto inesperado.
+
+Nuestra aplicación utiliza inteligencia artificial para analizar un vehículo de forma rápida y
+sencilla. Solo tienes que grabar el coche con tu móvil y escanear su documentación, y la
+aplicación genera un informe completo en pocos minutos.
+
+La app puede estimar el valor real del coche, detectar posibles daños o signos de accidentes,
+prever el resultado de la ITV y calcular presupuestos aproximados de reparación o mejoras.
+
+De esta forma, cualquier persona puede entender el estado de su coche sin conocimientos de
+mecánica, tomar mejores decisiones antes de comprar o vender un vehículo y evitar gastos
+inesperados.
+
+Porque tu coche es probablemente la segunda cosa más cara que tienes… y nuestra aplicación
+te ayuda a entenderlo antes de que sea demasiado tarde
+

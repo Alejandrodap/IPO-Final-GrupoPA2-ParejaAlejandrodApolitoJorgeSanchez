@@ -1,0 +1,160 @@
+ ITERACIÓN 1
+
+
+
+
+Auto Check AI
+Una aplicación que utiliza inteligencia artificial y visión por ordenador
+para analizar el estado real de cualquier vehículo en minutos, sin
+necesidad de conocimientos de mecánica.
+
+ JORGE SÁNCHEZ HERNÁNDEZ      ALEJANDRO D'APOLITO TRANCÓN
+SEMANAS 1 Y 2 · CONTEXTO
+
+
+
+Needfinding: El problema detectado
+
+                               ¿Qué investigamos?
+                               Encuesta a 24 personas (18325 años)
+                               sobre ITV, compraventa y reparaciones.
+
+                               Conclusiones clave
+                                  ITV = estrés: el rechazo se relaciona
+                                  sobre todo con el mal estado por
+                                  antigüedad.
+                                  Reparaciones inesperadas:
+                                  afectan mucho al presupuesto joven.
+                                  Demanda validada: la mayoría
+                                  usaría la app, aunque el 66 % no
+                                  pagaría.
+ELEVATOR PITCH
+
+
+
+La solución: Auto Check AI
+  Hoy en día, muchas personas no conocen realmente el estado de su
+  coche. Nuestra aplicación utiliza inteligencia artificial para analizar
+  un vehículo de forma rápida y sencilla. Solo tienes que grabar el
+  coche con tu móvil y escanear su documentación, y la app genera un
+  informe completo en minutos: valor real, daños ocultos, previsión
+  de ITV y presupuesto de reparaciones. Porque tu coche es
+  probablemente la segunda cosa más cara que tienes& y te ayudamos
+  a entenderlo antes de que sea demasiado tarde.
+ SEMANA 5 · DCU
+
+
+
+Nuestros usuarios: 4 Personas
+Dos grupos: compradores y propietarios.
+
+
+
+
+Leire, 34 · Compradora       Héctor, 47 · Comprador        Nerea, 41 · Propietaria      Fabián, 58 · Propietario
+Negocia con datos, no con    Quiere filtrar opciones sin   Planifica el mantenimiento   Quiere estirar su coche hasta
+intuición.                   perder el sábado.             para evitar sorpresas.       la jubilación sin averías.
+SEMANA 5 · ESCENARIOS
+
+
+
+Escenarios de uso
+
+                        Leire negocia con datos
+                        La IA detecta repintado y desgaste irregular.
+                        Negocia 1.200 ¬ menos.
+
+
+
+                        Nerea planifica su presupuesto
+                        La app prevé correa de distribución: 4503550
+                        ¬. Lo divide en meses.
+
+
+
+                        Fabián se adelanta a la ITV
+                        Detecta guardapolvos rajado: «Defecto
+                        Grave». Envía informe al mecánico.
+
+
+
+                        Héctor filtra sin moverse
+                        Compara 3 SUV. Descarta 2 y visita solo el que
+                        obtiene 92 %.
+ SEMANA 5 · ANÁLISIS DE TAREAS
+
+
+
+Flujo HTA: evaluación completa del vehículo
+
+                                      Registro                                                      Procesamiento
+                                 Escanear matrícula y                                              Visión IA y detección
+                                    validar datos                                                        de daños
+
+
+
+
+                                                                         Escaneo                                                          Resultados
+                                                                                                                                          Valor, ITV,
+                                                                Cámara 360º exterior                                                    mantenimiento y
+                                                                     e interior                                                            exportar
+El HTA integra la captura de datos con el procesamiento de IA, cubriendo desde el registro hasta la exportación del informe. Cada fase responde directamente a las necesidades de nuestras personas.
+SEMANAS 6 Y 7 · DISEÑO VISUAL
+
+
+
+Principios de diseño aplicados
+ Tipografía
+ Inter (Google Fonts): legible, profesional y futurista. Genera confianza en una app
+ de diagnóstico.
+
+
+
+ Color de marca
+ Azul cian eléctrico #22d3ee sobre fondo negro: aspecto tecnológico y luminoso.
+
+
+
+ CRAP
+ Contraste cian/negro, repetición en tarjetas, alineación en rejilla y proximidad
+ por módulos.
+
+
+
+ Sistema de diseño
+ Componentes con efectos hover, cursor personalizado y transiciones de scroll.
+SEMANAS 3 Y 4 · PROTOTIPO
+
+
+
+Avance del prototipo funcional
+                                 Estado actual del desarrollo
+                                 Prototipo en HTML y CSS generado con
+                                 Claude Opus 4.6 y refinado manualmente.
+
+                                    Estructura base y navegación entre
+                                    secciones
+                                    Primeros estilos con tipografía Inter y
+                                    paleta cian/negro
+                                    Efectos hover, cursor personalizado y
+                                    transiciones
+                                    Próximo hito: conectar flujos de escaneo
+                                    e informe
+
+
+                                       Objetivo final (20 de mayo):
+                                       prototipo funcional completo en
+                                       navegador.
+REFLEXIÓN Y PRÓXIMOS PASOS
+
+
+
+¿Qué hemos aprendido y
+qué viene ahora?
+ Lo que nos ha aportado            Próximos pasos hasta el
+ este ciclo                        20 de mayo
+ El needfinding confirmó que el    Completar flujos de escaneo e
+ problema es real y transversal.   informe en el prototipo, validar
+ Las personas y escenarios han     con usuarios reales y refinar el
+ guiado cada decisión de diseño.   diseño visual.
+

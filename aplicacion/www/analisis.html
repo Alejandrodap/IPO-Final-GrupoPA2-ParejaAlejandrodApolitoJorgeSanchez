@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0e1417;
+            color: #dde3e7;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#0e1417",
+                      "on-primary-fixed": "#001f28",
+                      "surface-container-low": "#161d1f",
+                      "surface-container-high": "#242b2e",
+                      "on-tertiary-container": "#6b4700",
+                      "surface-variant": "#2f3639",
+                      "outline": "#859399",
+                      "on-tertiary": "#442b00",
+                      "background": "#0e1417",
+                      "error-container": "#93000a",
+                      "primary-fixed-dim": "#4cd6ff",
+                      "tertiary-fixed": "#ffddb1",
+                      "tertiary-container": "#feb127",
+                      "on-primary-fixed-variant": "#004e60",
+                      "tertiary-fixed-dim": "#ffba49",
+                      "on-primary-container": "#00566a",
+                      "on-background": "#dde3e7",
+                      "primary-fixed": "#b7eaff",
+                      "on-primary": "#003543",
+                      "surface-container": "#1a2123",
+                      "primary-container": "#00d1ff",
+                      "surface-container-highest": "#2f3639",
+                      "secondary-fixed": "#b7eaff",
+                      "on-secondary-container": "#8abdd0",
+                      "on-tertiary-fixed-variant": "#624000",
+                      "outline-variant": "#3c494e",
+                      "secondary": "#9ccee2",
+                      "surface-container-lowest": "#080f12",
+                      "on-error": "#690005",
+                      "on-error-container": "#ffdad6",
+                      "on-surface": "#dde3e7",
+                      "on-secondary-fixed-variant": "#144d5e",
+                      "on-surface-variant": "#bbc9cf",
+                      "error": "#ffb4ab",
+                      "surface-dim": "#0e1417",
+                      "secondary-fixed-dim": "#9ccee2",
+                      "surface-bright": "#333a3d",
+                      "tertiary": "#ffd59c",
+                      "secondary-container": "#144d5e",
+                      "inverse-surface": "#dde3e7",
+                      "primary": "#a4e6ff",
+                      "surface-tint": "#4cd6ff",
+                      "inverse-primary": "#00677f",
+                      "on-secondary-fixed": "#001f28",
+                      "on-secondary": "#003543",
+                      "on-tertiary-fixed": "#291800",
+                      "inverse-on-surface": "#2b3134"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "unit": "8px",
+                      "sm": "8px",
+                      "margin": "24px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-xl": ["Inter"],
+                      "data-mono": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+  <script src="app.js" defer></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-background min-h-screen pb-32 app-screen" data-page="analysis">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-xl docked full-width border-b border-white/10 flat no shadows flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-sm text-cyan-400">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>speed</span>
+<span class="text-xl font-black tracking-tighter uppercase font-inter">AutoCheck</span>
+</div>
+<a class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant flex items-center justify-center text-on-surface-variant cursor-pointer hover:text-cyan-300 transition-colors tap-target" href="ajustes.html">
+<span class="material-symbols-outlined">person</span>
+</a>
+</header>
+<!-- Content Canvas -->
+<main class="pt-24 px-margin max-w-5xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-xl">
+<div class="flex flex-col gap-1">
+<span class="text-primary-container font-data-mono uppercase tracking-[0.2em] text-[10px]">System Status: Ready</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">AI Capture Module</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Initialize diagnostic sequence for comprehensive vehicle health audit.</p>
+<div class="flex items-center justify-between mt-sm">
+<div class="capture-progress">
+<span class="capture-dot" data-capture-step></span>
+<span class="capture-dot" data-capture-step></span>
+<span class="capture-dot" data-capture-step></span>
+</div>
+<span class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant" id="capture-progress-label">0/3 capturas</span>
+</div>
+</div>
+</section>
+<!-- Main Action: Visual Scan Card -->
+<div class="mb-gutter">
+<div class="bg-surface-container border border-white/10 rounded-[24px] p-xl relative overflow-hidden group">
+<!-- Background Decorative Element -->
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl group-hover:bg-primary-container/10 transition-all"></div>
+<div class="flex flex-col items-center text-center gap-6 py-8 relative z-10">
+<div class="w-24 h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary-container !text-5xl" data-icon="photo_camera">photo_camera</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Visual Scan</h3>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-sm mx-auto">Real-time computer vision analysis for exterior body integrity and fluid leak detection.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 w-full justify-center">
+<label class="bg-primary-container text-on-primary-fixed font-headline-md px-8 py-3 rounded-full font-bold flex items-center justify-center gap-3 hover:opacity-90 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,209,255,0.3)] tap-target cursor-pointer" for="visual-input">
+<span class="material-symbols-outlined" data-icon="photo_camera" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+            Capturar
+          </label>
+<button class="border border-primary-container text-primary-container font-headline-md px-8 py-3 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-primary-container/10 transition-all tap-target" id="open-camera" type="button">
+<span class="material-symbols-outlined" data-icon="videocam" style="font-variation-settings: 'FILL' 1;">videocam</span>
+            Camara en vivo
+          </button>
+</div>
+<input accept="image/*,video/*" capture="environment" class="hidden" id="visual-input" type="file"/>
+<div class="camera-preview mt-4" id="visual-preview">
+<div class="w-full h-full flex items-center justify-center text-on-surface-variant text-sm">Sin captura</div>
+</div>
+</div>
+<!-- Scanning Grid Overlay (Simulated) -->
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="w-full h-full" style="background-image: linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px); background-size: 40px 40px;"></div>
+</div>
+</div>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Module A: Engine Sound Analysis -->
+<div class="bg-surface-container border border-white/10 rounded-[24px] p-lg flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-primary-container">
+<span class="material-symbols-outlined text-sm" data-icon="mic">mic</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Acoustic Analysis</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mt-2">Sonido motor</h4>
+</div>
+<div class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-sm">
+<span class="text-emerald-400 font-data-mono text-[10px] uppercase">Stable</span>
+</div>
+</div>
+<div class="h-24 flex items-end justify-center gap-1 mb-8">
+<!-- Audio Wave Visualization -->
+<div class="w-1 bg-primary-container/20 rounded-full h-1/4"></div>
+<div class="w-1 bg-primary-container/40 rounded-full h-2/4"></div>
+<div class="w-1 bg-primary-container/60 rounded-full h-3/4"></div>
+<div class="w-1 bg-primary-container rounded-full h-full animate-pulse"></div>
+<div class="w-1 bg-primary-container/80 rounded-full h-4/5"></div>
+<div class="w-1 bg-primary-container/50 rounded-full h-2/5"></div>
+<div class="w-1 bg-primary-container/30 rounded-full h-1/5"></div>
+<div class="w-1 bg-primary-container/60 rounded-full h-3/5"></div>
+<div class="w-1 bg-primary-container rounded-full h-full"></div>
+<div class="w-1 bg-primary-container/40 rounded-full h-2/4"></div>
+<div class="w-1 bg-primary-container/20 rounded-full h-1/4"></div>
+</div>
+<p class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant mb-2" id="audio-status">Sin captura</p>
+<div class="flex flex-col gap-3">
+<button class="w-full border border-primary-container text-primary-container rounded-full py-3 font-headline-md text-sm hover:bg-primary-container/10 transition-colors flex items-center justify-center gap-2 tap-target" id="audio-record" type="button">
+<span class="material-symbols-outlined !text-lg" data-icon="fiber_manual_record" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+      Grabar sonido motor
+        </button>
+<label class="w-full border border-outline-variant text-on-surface rounded-full py-3 font-headline-md text-sm hover:bg-white/5 transition-colors flex items-center justify-center gap-2 tap-target cursor-pointer" for="engine-video-input">
+<span class="material-symbols-outlined !text-lg" data-icon="videocam">videocam</span>
+      Grabar video motor
+    </label>
+<input accept="video/*" capture="environment" class="hidden" id="engine-video-input" type="file"/>
+</div>
+<div class="camera-preview mt-4" id="engine-video-preview">
+<div class="w-full h-full flex items-center justify-center text-on-surface-variant text-sm">Sin video</div>
+</div>
+</div>
+<!-- Module B: Technical Sheet -->
+<div class="bg-surface-container border border-white/10 rounded-[24px] p-lg flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-1 mb-6">
+<div class="flex items-center gap-2 text-tertiary-container">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Document Module</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mt-2">Technical Sheet</h4>
+</div>
+<div class="flex-grow flex items-center justify-center mb-8">
+<div class="relative group cursor-pointer">
+<div class="w-20 h-20 bg-surface-container-high border-2 border-dashed border-white/10 rounded-xl flex items-center justify-center group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container text-3xl" data-icon="upload_file">upload_file</span>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary-container rounded-full p-1 border-4 border-surface-container">
+<span class="material-symbols-outlined text-on-primary-fixed !text-sm" data-icon="add">add</span>
+</div>
+</div>
+</div>
+<input accept="image/*,application/pdf" class="hidden" id="doc-input" type="file"/>
+<label class="w-full border border-outline-variant text-on-surface font-headline-md text-sm rounded-full py-3 hover:bg-white/5 transition-colors flex items-center justify-center tap-target cursor-pointer" for="doc-input">
+          Subir PDF/Imagen
+        </label>
+<div class="camera-preview mt-4" id="doc-preview">
+<div class="w-full h-full flex items-center justify-center text-on-surface-variant text-sm">Sin documento</div>
+</div>
+</div>
+</div>
+<!-- Quick Status Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter mt-gutter">
+<div class="bg-surface-container-low border border-white/5 rounded-xl p-4 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Frames Analyzed</span>
+<span class="font-data-mono text-headline-md text-primary-container">1,240</span>
+</div>
+<div class="bg-surface-container-low border border-white/5 rounded-xl p-4 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Detection Conf.</span>
+<span class="font-data-mono text-headline-md text-primary-container">98.4%</span>
+</div>
+<div class="bg-surface-container-low border border-white/5 rounded-xl p-4 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">System Latency</span>
+<span class="font-data-mono text-headline-md text-primary-container">12ms</span>
+</div>
+<div class="bg-surface-container-low border border-white/5 rounded-xl p-4 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Diagnostic ID</span>
+<span class="font-data-mono text-headline-md text-primary-container">#829-X</span>
+</div>
+</div>
+<div class="mt-xl flex flex-col items-center gap-sm">
+<button class="bg-primary-container text-on-primary-fixed font-headline-md px-12 py-4 rounded-full font-bold flex items-center gap-3 hover:opacity-90 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,209,255,0.3)] tap-target" id="run-analysis" type="button" disabled>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+      Analizar vehiculo
+    </button>
+<p class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant">Completa 3 capturas para desbloquear el analisis</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-zinc-950/80 backdrop-blur-xl border-t border-zinc-800/50">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="dashboard" href="dashboard.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="garage" href="garaje.html">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Garage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="analysis" href="analisis.html">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>troubleshoot</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Análisis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="settings" href="ajustes.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Settings</span>
+</a>
+</nav>
+<div class="modal-backdrop" id="camera-modal">
+<div class="modal">
+<div class="modal-header">
+<h3 class="font-headline-md text-headline-md text-on-surface">Camara en vivo</h3>
+<button class="modal-close tap-target" id="close-camera" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="camera-preview">
+<video autoplay id="camera-stream" playsinline></video>
+</div>
+<button class="mt-md w-full bg-primary-container text-on-primary-fixed font-headline-md px-6 py-3 rounded-full font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all tap-target" id="capture-frame" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+Capturar fotograma
+</button>
+</div>
+</div>
+
+<div class="analysis-overlay" id="analysis-overlay">
+<div class="analysis-panel">
+<p class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant">Auto Check AI</p>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-sm" id="analysis-phase">Preparando analisis...</h3>
+<div class="analysis-bar" id="analysis-bar"><span></span></div>
+<p class="text-sm text-on-surface-variant mt-md">No cierres la app durante el proceso.</p>
+</div>
+</div>
+</body></html>

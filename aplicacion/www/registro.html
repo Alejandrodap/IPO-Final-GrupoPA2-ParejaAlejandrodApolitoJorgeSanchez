@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Auto Check AI - Registro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#0e1417",
+            surface: "#0e1417",
+            "surface-container": "#1a2123",
+            "surface-container-high": "#242b2e",
+            "surface-container-low": "#161d1f",
+            "surface-variant": "#2f3639",
+            outline: "#859399",
+            "outline-variant": "#3c494e",
+            primary: "#a4e6ff",
+            "primary-container": "#00d1ff",
+            secondary: "#9ccee2",
+            tertiary: "#ffd59c",
+            "on-background": "#dde3e7",
+            "on-surface": "#dde3e7",
+            "on-surface-variant": "#bbc9cf",
+            "on-primary": "#003543"
+          },
+          borderRadius: {
+            full: "9999px"
+          },
+          spacing: {
+            margin: "24px",
+            gutter: "16px",
+            xl: "32px",
+            lg: "24px"
+          },
+          fontFamily: {
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-xl": ["Inter"]
+          },
+          fontSize: {
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+            "display-xl": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body class="bg-background text-on-background min-h-screen app-screen" data-page="register">
+  <main class="min-h-screen flex items-center justify-center px-margin">
+    <div class="w-full max-w-md bg-surface-container border border-white/10 rounded-2xl p-xl">
+      <div class="flex items-center gap-sm text-cyan-400 mb-md">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+        <span class="text-xl font-black tracking-tighter uppercase font-inter">Auto Check AI</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Crear cuenta</h1>
+      <p class="text-on-surface-variant text-sm mb-lg">Guarda tu historial y gestiona el garaje desde cualquier dispositivo.</p>
+      <form class="flex flex-col gap-md" data-form="register">
+        <label class="flex flex-col gap-xs text-sm text-on-surface-variant">Nombre
+          <input class="bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface" name="name" required type="text" placeholder="Nombre y apellidos"/>
+        </label>
+        <label class="flex flex-col gap-xs text-sm text-on-surface-variant">Email
+          <input class="bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface" name="email" required type="email" placeholder="usuario@email.com"/>
+        </label>
+        <label class="flex flex-col gap-xs text-sm text-on-surface-variant">Clave
+          <input class="bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface" name="password" required type="password" placeholder="••••••••"/>
+        </label>
+        <button class="bg-primary-container text-on-primary font-bold uppercase tracking-widest rounded-full py-3 tap-target" type="submit">Crear cuenta</button>
+      </form>
+      <div class="flex justify-between items-center mt-lg text-sm text-on-surface-variant">
+        <a class="text-primary-container" href="login.html">Ya tengo cuenta</a>
+        <a class="text-primary-container" href="index.html">Volver</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

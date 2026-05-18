@@ -1,0 +1,147 @@
+{
+  "users": [
+    {
+      "id": "u_demo",
+      "email": "demo@autocheck.ai",
+      "password": "123",
+      "name": "Usuario Demo"
+    }
+  ],
+  "settings": {
+    "units": {
+      "pressure": "PSI",
+      "power": "KW",
+      "torque": "NM",
+      "distance": "KM"
+    },
+    "currency": "EUR",
+    "maintenanceAlerts": true,
+    "itvReminders": true,
+    "captureMode": "deep",
+    "biometric": true,
+    "localProcessing": false
+  },
+  "cars": [
+    {
+      "id": "tesla3",
+      "model": "Tesla Model 3",
+      "trim": "Dual Motor Performance",
+      "vin": "7E5LA-M3",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCS95VGXk3a9HfU5cuZ53ijzA87ZpBMg3p2l6RFTPa546s___K-LwPf2cq0nmNGaSHG9KJyKEsZiVLw1qjk-4wby1iCcVsNIrDAAA_sV6oFOcplf6n7loYn2YHB4KUEQg0DgsO5uTQBu1N7e3e6EbDBKDQX4adY-V3dEXQcB0dNJ7AC7mZlIPvo5hZ7ZCv2jgSthp6lN174UwSM-eCLLUi360gddJPy6fUYJllZTQJSTWdG4Mi-SdV_E0r8usAkGCIYQJUHpSitVILa",
+      "healthScore": 92,
+      "statusLabel": "Optimo",
+      "statusLevel": "good",
+      "reportUrl": "informe_tesla3.html",
+      "isActive": true,
+      "reportGenerated": true,
+      "metrics": {
+        "batteryPct": 84,
+        "rangeKm": 412,
+        "sensors": "Active"
+      },
+      "report": {
+        "statusLabel": "Optimo",
+        "marketValue": 18500,
+        "marketDelta": 1200,
+        "tirePressureBar": 2.2,
+        "batteryPct": 94,
+        "lightsStatus": "Pass",
+        "exteriorIssue": "Desperfecto estetico en paragolpes delantero",
+        "exteriorCost": "€250 - €400"
+      }
+    },
+    {
+      "id": "rav4",
+      "model": "Toyota RAV4",
+      "trim": "Hybrid Limited AWD",
+      "vin": "RAV-HYBRD",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBtTWOjOejXP5mnHx_lzLmx8VvJGJvfl5YcBUh16zwZQ-Vv6_NnFH7QAza6236EKW6agQ0XpWkc-aTmwoJ5IiCFNSznV-nogpHWWmSaqe5UyikGmWDb325qyTSQdvjU9yCmxPE7ew1z50YfJxu--6hqVESk77EGSKVF88R-7rZUvXbAUD0qGSU_r8uiwm4DCKmSy6Vuqnezxxly1zb-G3XNKTdCfIt8aUGI2Cj6xO-qf-_P9mpapRz4Fi6mmikEcF-Bc3wS63z0NOR_",
+      "healthScore": 74,
+      "statusLabel": "Atencion",
+      "statusLevel": "warning",
+      "reportUrl": "informe_rav4.html",
+      "isActive": false,
+      "reportGenerated": false,
+      "metrics": {
+        "oilLifePct": 40,
+        "tirePressureBar": 1.9,
+        "rangeKm": 560,
+        "sensors": "Active"
+      },
+      "report": {
+        "statusLabel": "Atencion",
+        "marketValue": 24500,
+        "marketDelta": 800,
+        "tirePressureBar": 1.9,
+        "batteryPct": 88,
+        "lightsStatus": "Pass",
+        "exteriorIssue": "Desgaste avanzado en neumaticos delanteros",
+        "exteriorCost": "€150 - €300"
+      }
+    },
+    {
+      "id": "m4",
+      "model": "BMW M4",
+      "trim": "Competition",
+      "vin": "M4-COMPETITION",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDXvWgVM0pHZSHzZiP8-H_N8TuNU-zLDDsaWyt-1IvY4EcaX4Cb21GRXofvfsQOtRDgsMsbM5A-Iz9pI0DUzh3n65sB-TrrzswD4ObZZ6gY9Re3W8NJL6KRHl9RwiVNr5yJHw7rOZ9sXUBWnzo9gubvrCDX5F3jrkZ9tvlQteEThlkBFdYJdhjHpCOjurmhYf0XK_5TOgJpS24Bq7hF4wst9EwiT2bPx2nrwcFsG7g7TJDhkCVm7PuOtnedtUQDw9egy_GRyfXg6iUn",
+      "healthScore": 32,
+      "statusLabel": "Critico",
+      "statusLevel": "critical",
+      "reportUrl": "informe_m4.html",
+      "isActive": false,
+      "reportGenerated": false,
+      "metrics": {
+        "tirePressureBar": 2.2,
+        "rangeKm": 420,
+        "sensors": "Active"
+      },
+      "report": {
+        "statusLabel": "Critico",
+        "marketValue": 52000,
+        "marketDelta": 1200,
+        "tirePressureBar": 2.2,
+        "itvDays": 15,
+        "brakePadsStatus": "Reemplazar",
+        "exteriorIssue": "Fallo de encendido en cilindro 3",
+        "exteriorCost": "€400 - €700"
+      }
+    },
+    {
+      "id": "q7",
+      "model": "Audi Q7",
+      "trim": "Premium quattro",
+      "vin": "Q7-PREM",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCQMAIbVneJsUxD_Qn6dTfBR0D1AciRMNwmr_uw-4s_S9FchmbxB5BjHDtWo2eGjl5ZZz-f93y0MREBIuyhiuWhw44bbqmUFhdTQqcuSwFwaxmsXJJIvA0nSksivRlJy_LnmdrlCdUcx30RpGDLc1sfhQgRtXmPwvIImPKswajWmiyR1IaynOEVY79z4J58a3vpsBWMq56N3-p8RtCt3RkLVDW9IPfBK9OA6YT_mPC11T0eQZxD51i8g1VoozSiWipd36yc7_EHgEDx",
+      "healthScore": 42,
+      "statusLabel": "Atencion",
+      "statusLevel": "warning",
+      "reportUrl": "informe_q7.html",
+      "isActive": false,
+      "reportGenerated": false,
+      "metrics": {
+        "fuelPct": 65,
+        "nextServiceDays": 12,
+        "rangeKm": 680,
+        "sensors": "Active"
+      },
+      "report": {
+        "statusLabel": "Atencion",
+        "marketValue": 42000,
+        "marketDelta": 0,
+        "nextServiceDays": 12,
+        "fuelPct": 65,
+        "exteriorIssue": "Estado exterior impecable",
+        "exteriorCost": "€0"
+      }
+    }
+  ],
+  "history": [
+    {
+      "model": "Tesla Model 3",
+      "score": "92%",
+      "url": "informe_tesla3.html?car=tesla3",
+      "date": "Hoy"
+    }
+  ]
+}

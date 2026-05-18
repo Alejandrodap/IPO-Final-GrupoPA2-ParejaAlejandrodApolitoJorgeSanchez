@@ -1,0 +1,196 @@
+PRÁCTICA: PROTOTIPO EN PAPEL Y DIGITAL
+Jorge Sánchez Hernández
+Alejandro d’Apolito Trancón
+
+
+
+
+1. INTRODUCCIÓN Y OBJETIVOS
+Este informe documenta el proceso de diseño y validación de la interfaz de Auto Check AI,
+una solución tecnológica orientada a la democratización del diagnóstico mecánico mediante
+Inteligencia Artificial. El objetivo principal de esta fase de prototipado ha sido transformar el
+Análisis de Tareas Jerárquico (HTA) definido anteriormente en una experiencia de usuario
+(UX) funcional, validando las hipótesis de diseño mediante pruebas de usabilidad con
+usuarios que cumplen los perfiles de nuestros arquetipos: Leire y Fabián.
+
+
+2. METODOLOGÍA DE DISEÑO
+El desarrollo de la interfaz se ha guiado por los principios de Diseño Centrado en el Usuario
+(DCU), priorizando la reducción de la carga cognitiva en situaciones de estrés (compra de
+vehículos o inspecciones técnicas inminentes).
+
+2.1. Aplicación de Principios CRAP y Jerarquía Visual
+
+Para garantizar una interfaz profesional y funcional, se han aplicado los siguientes
+principios:
+
+   ●​ Proximidad: En la pantalla de resultados, hemos agrupado el "coste de reparación"
+      inmediatamente al lado del "daño detectado". Esto permite que el usuario establezca
+      una relación causal instantánea sin necesidad de navegación adicional.
+   ●​ Alineación en Rejilla (Bento Grid): Se ha optado por una estructura modular tipo
+      Bento Grid. Esta decisión no es estética, sino organizativa: permite presentar datos
+      heterogéneos (gráficos de render, precios, estados de ITV y textos) de forma que el
+      ojo pueda escanear la información en menos de 10 segundos.
+   ●​ Contraste y Modo Oscuro: La elección del "Dark Mode" (fondo gris muy oscuro con
+      acentos en Azul Cian) responde al escenario de uso de Fabián. En entornos de baja
+      luminosidad, como un garaje privado, un fondo claro produciría deslumbramiento,
+      mientras que el cian eléctrico destaca los elementos interactivos. (En el caso del
+      diseño en papel esto se deja a la imaginación por la complicación técnica de hacer
+      un fondo oscuro).
+
+
+
+
+3. ESTRATEGIA DE DISEÑO: DE LA NECESIDAD A LA INTERFAZ
+
+El diseño de Auto Check AI no es fruto de una decisión estética, sino una respuesta técnica
+a los problemas detectados en la fase de Needfinding. Para llegar a la solución actual,
+seguimos un proceso de filtrado de ideas basado en la viabilidad y la utilidad para el
+usuario.
+
+3.1. Justificación de la Estructura (Por qué este diseño) Nuestra investigación previa
+determinó que el 66% de los usuarios potenciales rechazaban un modelo de suscripción.
+Esto nos obligó a diseñar una interfaz de herramienta de un solo uso (Utility Tool). El usuario
+no quiere "vivir" en la app, quiere entrar, diagnosticar y salir con una respuesta.
+
+Por ello, adoptamos la estética Bento Grid (rejilla modular). Esta decisión responde a tres
+necesidades críticas:
+
+   1.​ Reducción de la Carga Cognitiva: Usuarios como Leire (compradora) o Fabián
+       (propietario) se encuentran en situaciones de estrés o incertidumbre. La cuadrícula
+       organiza datos muy distintos (precios, fallos mecánicos, valor de mercado) en
+       contenedores visualmente estancos, evitando que el usuario se sienta abrumado por
+       una "cascada" de texto técnico.
+   2.​ Escaneabilidad (El test de los 10 segundos): Aplicando la ley de la proximidad,
+       colocamos el "Semáforo de Riesgo" en el módulo más grande. Así, el usuario
+       obtiene el veredicto antes de entrar en los detalles del coste de reparación.
+   3.​ Contexto de Uso (Dark Mode): Al analizar el escenario de Fabián (garaje privado),
+       entendimos que la aplicación se usará a menudo en condiciones de poca luz. El
+       modo oscuro reduce la fatiga visual y permite que el azul cian de los elementos
+       interactivos tenga un contraste máximo, guiando la vista hacia los botones de acción
+       sin errores.
+
+3.2. Selección de la Tarea Pasiva Rechazamos ideas como tutoriales de mecánica o foros
+de usuarios. ¿Por qué? Porque nuestro análisis de escenarios reveló que el usuario busca
+"Tranquilidad Psicológica". Llegamos al diseño de "3 pasos de captura" porque queríamos
+que la app fuera un sensor, no un manual. El diseño actual asume que la complejidad la
+gestiona la IA, dejando al usuario una tarea puramente mecánica de apuntar y grabar.
+
+
+
+
+4. DESARROLLO ITERATIVO: DEL PAPEL AL ENTORNO DIGITAL
+
+Siguiendo la metodología propuesta en la asignatura, el prototipado se dividió en dos etapas
+incrementales que nos permitieron validar conceptos antes de la implementación final.
+
+4.1. Prototipo en Papel:
+
+Validación del Flujo de Interacción El Prototipo en Papel fue nuestra primera toma de
+contacto con la realidad del usuario. No buscábamos validar colores, sino el Modelo Mental
+del proceso de diagnóstico.
+   ●​ Decisión Técnica: Utilizamos la técnica de "Mago de Oz" para simular el
+      procesamiento de la IA. Dibujamos los tres módulos de captura (Vídeo, Sonido,
+      Documentación) para comprobar si el usuario entendía el orden de ejecución.
+   ●​ Aprendizaje Crítico: Al observar a los usuarios en las pruebas iniciales, notamos un
+      momento de "parálisis" tras realizar la primera captura. El usuario no sabía si el
+      sistema había guardado el archivo. Esta fricción en el prototipo físico nos llevó a la
+      decisión de diseño más importante del digital: la Barra de Progreso Seccionada
+      (0/3). El papel nos enseñó que el usuario necesita una confirmación visual constante
+      de que está avanzando hacia la meta.
+
+
+
+
+4.2. Prototipo Digital
+
+Una vez validado el flujo en papel, el prototipo digital se centró en materializar una interfaz
+de alta fidelidad con un modo oscuro (Dark Mode) que prioriza la legibilidad de datos críticos
+y la estética automotriz moderna.
+
+   ●​ Arquitectura de Información y Dashboard: La pantalla principal organiza los
+      coches mediante tarjetas de los vehículos más analizados del usuario. Esta jerarquía
+      visual permite al usuario identificar sus vehículos más usados sin tener que
+      profundizar en el apartado de garaje
+   ●​ Módulo de Análisis: En esta fase, la interacción se divide en tres pilares de entrada
+      de datos claramente diferenciados:
+          ○​ Escaneo Visual: Análisis de visión artificial para integridad exterior y fugas.
+       ○​ Análisis acústico: Captura del sonido del motor con representación de ondas
+           en tiempo real para detectar anomalías mecánicas.
+       ○​ Módulo de Documentación: Carga de fichas técnicas para cruzar datos de
+           sensores con especificaciones del fabricante.
+●​ Visualización de Resultados y Lenguaje de Estados: El corazón del prototipo es el
+   informe de diagnóstico individual. Se utiliza un sistema de anillos de progreso
+   porcentuales y códigos de color semafóricos:
+       ○​ Azul/Cian (Óptimo más de 80%): Para vehículos en perfecto estado.
+       ○​ Ámbar (Atención de 50% a 80%): Donde se requiere mantenimiento
+           preventivo.
+       ○​ Rojo (Crítico menos de 50%): Señalando fallos graves con un botón de
+           acción inmediata: "AGENDAR REPARACIÓN".
+●​ Comunicación Técnica No Verbal: En lugar de extensos informes de texto, cada
+   vehículo presenta un render detallado con la zona afectada resaltada. Además, se
+   integró una sección de Presupuesto Estimado y Valor de Mercado, permitiendo que
+   el usuario no solo entienda la avería, sino también el impacto económico y la
+   proyección de costo de la reparación directamente desde la aplicación.
+●​ Configuración y Personalización: El prototipo digital incluye un panel de ajustes
+   donde el usuario puede alternar entre "Diagnóstico profundo" y "Modo rápido",
+   calibrar el hardware de sensores y gestionar su inventario de garaje (VIN, modelo y
+   tipo de motor), asegurando que la herramienta sea escalable.
+5. ANÁLISIS CRÍTICO Y CONCLUSIONES DE LA EVALUACIÓN
+
+Tras la grabación y el análisis de las sesiones de evaluación (tanto del Prototipo en Papel
+como del Prototipo Digital), hemos extraído una serie de conclusiones técnicas que validan
+nuestras hipótesis de diseño y señalan áreas de mejora para la implementación final.
+
+5.1. Eficacia del Lenguaje Semafórico y la Regla de los 10 Segundos El objetivo de que
+el usuario entienda el estado de su vehículo en menos de 10 segundos se ha cumplido
+satisfactoriamente.
+
+   ●​ Análisis de los vídeos: Se observa que, al llegar a la pantalla de resultados, la
+      mirada del usuario se dirige directamente al Render 3D del vehículo. No hay un
+      rastreo visual errático; el uso de colores saturados (Rojo/Verde) sobre el fondo
+      oscuro genera un affordance visual tan claro que el usuario emite un veredicto verbal
+      ("está mal de frenos") antes incluso de leer el texto del informe.
+   ●​ Conclusión: La jerarquía visual basada en el contraste cromático es la solución más
+      eficiente para situaciones de alta presión, como la negociación en un polígono
+      industrial (Escenario de Leire).
+
+5.2. Curva de Aprendizaje: Usuario Experto vs. Usuario Final La comparación entre el
+vídeo del desarrollador (experto) y el usuario externo ha revelado datos clave sobre la curva
+de aprendizaje:
+
+   ●​ Resultados: Mientras que el experto navega por "memoria muscular", el usuario final
+      dedica unos segundos a explorar los módulos de la Bento Grid. Sin embargo, una
+      vez realizada la primera interacción, la tasa de error cae a cero.
+   ●​ Conclusión: La interfaz es auto-explicativa. La organización modular permite que el
+      usuario "aprenda" la app en un solo uso, lo cual es vital para una herramienta que,
+      según nuestro Needfinding, no se utilizará a diario sino en momentos críticos
+      puntuales.
+
+5.3. Hallazgos sobre la Interfaz en Entornos Reales El testeo del Prototipo Digital ha
+confirmado que nuestra elección de Modo Oscuro no solo es estética.
+
+   ●​ Observación: Durante las pruebas en condiciones de luz variables (simulando el
+      garaje de Fabián), el alto contraste entre el fondo negro y el azul cian facilitó la
+      legibilidad de los botones de acción.
+   ●​ Conclusión: Hemos validado que el diseño responde a las necesidades físicas del
+      entorno de uso, garantizando la accesibilidad incluso cuando las condiciones
+      externas no son óptimas.
+
+5.4. Propuestas de Rediseño y Siguientes Pasos A pesar del éxito general, los vídeos
+revelaron un pequeño punto de fricción: el botón de "Generar Informe PDF" competía
+visualmente con el botón de "Costes de Reparación".
+
+   ●​ Acción futura: Para la versión final, aplicaremos un mayor grado de aislamiento
+      (espacio en blanco) alrededor de las acciones principales de la Bento Grid para
+      evitar toques accidentales y mejorar la precisión en dispositivos móviles.
+En definitiva, la fase de evaluación nos ha permitido confirmar que Auto Check AI cumple su
+promesa de marca: transformar una incertidumbre técnica compleja en un diagnóstico
+visual, rápido y comprensible para cualquier tipo de conductor.
+
+
+
+ADJUNTAMOS LA CARPETA CON LOS VIDEOS REALIZADOS PARA
+EXTRAER LAS CONCLUSIONES:
+https://photos.app.goo.gl/MFBwujVLncgtd1ce7
+

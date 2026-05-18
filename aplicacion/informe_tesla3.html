@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#442b00",
+                    "on-primary": "#003543",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#b7eaff",
+                    "surface-container-high": "#242b2e",
+                    "secondary-container": "#144d5e",
+                    "on-secondary-fixed-variant": "#144d5e",
+                    "primary-fixed": "#b7eaff",
+                    "tertiary-fixed-dim": "#ffba49",
+                    "background": "#0e1417",
+                    "outline-variant": "#3c494e",
+                    "on-background": "#dde3e7",
+                    "primary": "#a4e6ff",
+                    "tertiary": "#ffd59c",
+                    "surface-container-highest": "#2f3639",
+                    "on-secondary": "#003543",
+                    "on-primary-container": "#00566a",
+                    "on-primary-fixed": "#001f28",
+                    "on-error": "#690005",
+                    "surface-container-low": "#161d1f",
+                    "error": "#ffb4ab",
+                    "secondary": "#9ccee2",
+                    "primary-container": "#00d1ff",
+                    "surface-dim": "#0e1417",
+                    "on-surface": "#dde3e7",
+                    "surface": "#0e1417",
+                    "on-secondary-fixed": "#001f28",
+                    "tertiary-fixed": "#ffddb1",
+                    "surface-variant": "#2f3639",
+                    "surface-container": "#1a2123",
+                    "surface-bright": "#333a3d",
+                    "tertiary-container": "#feb127",
+                    "inverse-primary": "#00677f",
+                    "on-primary-fixed-variant": "#004e60",
+                    "outline": "#859399",
+                    "on-secondary-container": "#8abdd0",
+                    "inverse-surface": "#dde3e7",
+                    "secondary-fixed-dim": "#9ccee2",
+                    "on-tertiary-fixed": "#291800",
+                    "primary-fixed-dim": "#4cd6ff",
+                    "on-tertiary-container": "#6b4700",
+                    "surface-container-lowest": "#080f12",
+                    "on-tertiary-fixed-variant": "#624000",
+                    "on-surface-variant": "#bbc9cf",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#2b3134",
+                    "surface-tint": "#4cd6ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "unit": "8px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-xl": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+  <script src="app.js" defer></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-card {
+            background-color: #1a2123;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 209, 255, 0.1);
+        }
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary app-screen" data-page="report" data-report-id="tesla3">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-xl docked full-width border-b border-white/10 flat no shadows flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-sm text-cyan-400">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>speed</span>
+<span class="text-xl font-black tracking-tighter uppercase font-inter">AutoCheck</span>
+</div>
+<a class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant flex items-center justify-center text-on-surface-variant cursor-pointer hover:text-cyan-300 transition-colors tap-target" href="ajustes.html">
+<span class="material-symbols-outlined">person</span>
+</a>
+</header>
+<main class="mt-24 mb-56 px-margin">
+<div class="mb-md">
+<a class="inline-flex items-center gap-xs text-primary-container uppercase tracking-[0.2em] text-[11px] tap-target" href="garaje.html">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+Volver al garaje
+</a>
+</div>
+<!-- Hero Block: Circular Health Progress -->
+<section class="flex flex-col items-center justify-center py-xl mb-gutter">
+<h1 class="font-display-xl text-headline-lg md:text-display-xl text-on-surface uppercase font-black tracking-tighter mb-lg" data-report-field="model">Tesla Model 3</h1>
+<div class="relative flex items-center justify-center w-48 h-48">
+<!-- Circular Track -->
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="rgba(255,255,255,0.05)" stroke-width="12"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#00D1FF" stroke-dasharray="502.65" stroke-dashoffset="40.21" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-display-xl text-display-xl text-primary leading-none" data-report-field="score">92%</span>
+<span class="font-label-sm text-label-sm text-emerald-400 tracking-widest uppercase mt-xs" data-report-field="status">Óptimo</span>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-sm mt-lg"><span class="px-md py-xs rounded-sm bg-emerald-400/15 text-emerald-400 font-label-sm uppercase">Motor</span>
+<span class="px-md py-xs rounded-sm bg-tertiary/15 text-tertiary font-label-sm uppercase">Chasis</span>
+<span class="px-md py-xs rounded-sm bg-tertiary/15 text-tertiary font-label-sm uppercase">Neumáticos</span>
+<span class="px-md py-xs rounded-sm bg-emerald-400/15 text-emerald-400 font-label-sm uppercase">Electrónica</span></div><div class="flex justify-center mt-lg">
+<a class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors uppercase font-bold text-[11px] tracking-[0.2em] tap-target" data-action="toast-download" href="#">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                Descargar Informe PDF
+            </a>
+</div>
+</section>
+<!-- Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Module A (Visual): Car Silhouette & Damage -->
+<div class="col-span-12 md:col-span-8 bento-card p-lg flex flex-col lg:flex-row gap-lg">
+<div class="flex-1 min-h-[160px] bg-zinc-900/50 rounded-lg relative overflow-hidden group">
+<img class="w-full h-full object-contain p-md" data-alt="A high-tech digital silhouette of a Tesla Model 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb9bVkke3PiL3tBG8yg993DlzuehoXQdyeB1xbszTLyOXwY5VCSxjXyKInne2z9GbIpi4OQK1TrqgFtB_M7d171QOYDHzBIZNUJByVt3HTMAyJidc_r20agpt7UibvTWPjAylKhCWMx221YESwLsaCM3uBzdOd6pjv20b6JQzs1Lqze5HNJLWoNfvVy8W6touXlUvq-EawjnerZLxTpqZN7R0tCHdA89zTQFUkJDXtOtrYNKXwXt4vf_txiHjyHxI7Acc4bEpAo1IC"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent pointer-events-none"></div>
+</div>
+<div class="flex flex-col justify-center flex-shrink-0 lg:w-48">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Anomalía Exterior</span>
+<h3 class="font-body-md text-body-md font-bold text-on-surface mb-md">Desperfecto estético en paragolpes delantero</h3>
+<div class="bg-surface-container-highest p-sm rounded border border-white/5">
+<span class="font-label-sm text-[10px] text-zinc-500 uppercase block mb-1">Proyección</span>
+<span class="font-data-mono text-primary" data-cost-min="250" data-cost-max="400">€250 - €400</span>
+</div>
+</div>
+</div>
+<!-- Module B (Technical): Engine/Brakes -->
+<div class="col-span-12 md:col-span-4 bento-card p-lg flex flex-col">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-tertiary" data-icon="engineering">engineering</span>
+<span class="px-md py-xs rounded-sm bg-tertiary/15 text-tertiary font-label-sm uppercase">Atención</span>
+</div>
+<h3 class="font-body-md text-body-md font-bold text-on-surface mb-lg">Desgaste prematuro en pastillas de freno delanteras</h3>
+<div class="mt-auto flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-zinc-500 uppercase block">Proyección</span>
+<span class="font-data-mono text-primary text-body-lg" data-cost-min="180" data-cost-max="220">€180 - €220</span>
+</div>
+<span class="material-symbols-outlined text-zinc-600" data-icon="car_repair">car_repair</span>
+</div>
+</div>
+<!-- Module D: Market Value -->
+<div class="col-span-12 md:col-span-4 bento-card p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-sm text-label-sm text-zinc-500 uppercase tracking-widest">Valor de Mercado</span>
+<span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">trending_up</span>
+</div>
+<div class="flex flex-col mb-lg">
+<span class="font-display-xl text-headline-lg text-on-surface leading-none" data-report-field="marketValue">€18.500</span>
+<span class="font-label-sm text-[10px] text-emerald-400 uppercase mt-xs tracking-tighter" data-report-field="marketDelta">+€1.200 sobre la media</span>
+</div>
+<div class="mt-auto">
+<div class="flex justify-between text-[10px] uppercase text-zinc-500 mb-1">
+<span class="">Media Mercado</span>
+<span class="">€17.300</span>
+</div>
+<div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[85%]"></div>
+</div>
+</div>
+</div>
+<!-- Module: Tire Pressure -->
+<div class="col-span-12 md:col-span-4 bento-card p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-sm text-label-sm text-zinc-500 uppercase tracking-widest">Presión Neumáticos</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">tire_repair</span>
+</div>
+<div class="flex flex-col mb-lg">
+<span class="font-display-xl text-headline-lg text-primary leading-none" data-report-field="tirePressure" data-unit="pressure" data-value="2.2">32 PSI</span>
+<span class="font-label-sm text-[10px] text-emerald-400 uppercase mt-xs tracking-tighter">Óptimo</span>
+</div>
+<div class="mt-auto">
+<div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[95%]"></div>
+</div>
+</div>
+</div>
+<!-- Module: Battery Health (Visible) -->
+<div class="col-span-12 md:col-span-4 bento-card p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-sm text-label-sm text-zinc-500 uppercase tracking-widest">Salud Batería</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">battery_charging_full</span>
+</div>
+<div class="flex flex-col mb-lg">
+<span class="font-display-xl text-headline-lg text-primary leading-none" data-report-field="batteryPct">94%</span>
+<span class="font-label-sm text-[10px] text-emerald-400 uppercase mt-xs tracking-tighter">Degradación mínima</span>
+</div>
+<div class="mt-auto">
+<div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[94%]"></div>
+</div>
+</div>
+</div>
+<!-- Module: Sistema de Luces -->
+<div class="col-span-12 md:col-span-4 bento-card p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-sm text-label-sm text-zinc-500 uppercase tracking-widest">Sistema de Luces</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">light_mode</span>
+</div>
+<div class="flex flex-col mb-lg">
+<span class="font-display-xl text-headline-lg text-primary leading-none uppercase">Pass</span>
+<span class="font-label-sm text-[10px] text-emerald-400 uppercase mt-xs tracking-tighter">Todo operativo</span>
+</div>
+<div class="mt-auto">
+<div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[100%]"></div>
+</div>
+</div>
+</div>
+<!-- Module: Suspensión -->
+<div class="col-span-12 md:col-span-4 bento-card p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-sm text-label-sm text-zinc-500 uppercase tracking-widest">Suspensión</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">shutter_speed</span>
+</div>
+<div class="flex flex-col mb-lg">
+<span class="font-display-xl text-headline-lg text-primary leading-none">Óptimo</span>
+<span class="font-label-sm text-[10px] text-zinc-400 uppercase mt-xs tracking-tighter">Alineación correcta</span>
+</div>
+<div class="mt-auto">
+<div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%]"></div>
+</div>
+</div>
+</div>
+<!-- Module: Fluidos -->
+<div class="col-span-12 md:col-span-4 bento-card p-lg flex flex-col">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-sm text-label-sm text-zinc-500 uppercase tracking-widest">Fluidos</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">opacity</span>
+</div>
+<div class="flex flex-col mb-lg">
+<span class="font-display-xl text-headline-lg text-primary leading-none">Niveles</span>
+<span class="font-label-sm text-[10px] text-emerald-400 uppercase mt-xs tracking-tighter">Limpiaparabrisas</span>
+</div>
+<div class="mt-auto">
+<div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer: Estimated Budget & CTA -->
+<footer class="fixed bottom-20 left-0 w-full bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800/50 p-4 z-40 flex flex-col gap-3">
+<div class="flex flex-col md:flex-row justify-between items-center gap-sm">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-label-sm text-[10px] text-zinc-500 uppercase tracking-widest">Presupuesto Estimado</span>
+<span class="text-body-md text-primary tracking-tight" data-cost-min="430" data-cost-max="620">€430 - €620</span>
+</div>
+<button class="w-full md:w-auto px-6 py-3 rounded-full bg-primary-container text-on-primary text-[11px] font-bold uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20 tap-target" data-action="schedule" type="button">
+                Agendar Reparación
+            </button>
+</div>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-zinc-950/80 backdrop-blur-xl border-t border-zinc-800/50">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="dashboard" href="dashboard.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="garage" href="garaje.html">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Garage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="analysis" href="analisis.html">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>troubleshoot</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Análisis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 transition-all nav-item tap-target" data-nav="settings" href="ajustes.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

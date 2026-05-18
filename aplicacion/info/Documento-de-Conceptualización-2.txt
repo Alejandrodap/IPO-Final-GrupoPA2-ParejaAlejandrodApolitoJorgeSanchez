@@ -1,0 +1,277 @@
+Documento de Conceptualización,
+Personas, Escenarios y Análisis de
+Tareas
+Proyecto: Auto Check AI
+Autores: Jorge Sánchez Hernández y Alejandro d’Apolito Trancón
+
+
+1. Conceptualización del Proyecto (Elevator Pitch)
+Hoy en día muchas personas no conocen realmente el estado de su coche. No saben si
+su vehículo tiene problemas ocultos, cuánto vale realmente o cuánto podrían costar las
+reparaciones hasta que aparece una avería o un gasto inesperado.
+
+Nuestra aplicación, Auto Check AI, utiliza inteligencia artificial para analizar un
+vehículo de forma rápida y sencilla. Solo tienes que grabar el coche con tu móvil y
+escanear su documentación, y la aplicación genera un informe completo en pocos
+minutos. La app puede estimar el valor real del coche, detectar posibles daños o signos
+de accidentes, prever el resultado de la ITV y calcular presupuestos aproximados de
+reparación o mejoras.
+
+De esta forma, cualquier persona puede entender el estado de su coche sin
+conocimientos de mecánica, tomar mejores decisiones antes de comprar o vender un
+vehículo y evitar gastos inesperados. Porque tu coche es probablemente la segunda cosa
+más cara que tienes… y nuestra aplicación te ayuda a entenderlo antes de que sea
+demasiado tarde.
+
+
+2. Definición de Personas
+A partir de la investigación de usuarios, se han definido cuatro arquetipos principales
+divididos en dos grandes grupos: Compradores de Coches y Propietarios de Coches.
+
+Perfil 1: Leire Aramburu (Compradora)
+   •   Datos demográficos: 34 años, Bilbao (España). Casada, sin hijos.
+   •   Ocupación: Project Controller en las oficinas de Sarenet.
+   •   Contexto: Ella y su pareja están sustituyendo su viejo coche tras sufrir repetidas
+       averías en sus escapadas de fin de semana a Cantabria. Creció en una familia sin
+       conocimientos de mecánica, por lo que aprendió a gestionar las finanzas en lugar
+       del mantenimiento físico.
+   •   Comportamiento: Prefiere tomar decisiones basadas en datos y listas de
+       verificación (checklists). Compara reseñas, costes de mantenimiento y valor de
+       reventa antes de comprar.
+   •   Objetivos:
+         o    Comprar un coche fiable con la confianza de moverse a diario y viajar
+              sin sustos.
+          o Negociar el precio con argumentos sólidos (estado real, reparaciones,
+              valor de mercado) sin sentirse engañada.
+          o Reducir el tiempo invertido comparando anuncios y descartar
+              rápidamente opciones que no merecen la pena.
+  •   Frustraciones: Vendedores que minimizan golpes o historial incompleto;
+      incapacidad personal para detectar signos de accidentes, óxido o fallos;
+      incertidumbre sobre el valor real y los costes del primer año.
+
+
+
+
+Perfil 2: Héctor Valdivieso (Comprador)
+  •   Datos demográficos: 47 años, Valencia (España). Casado, con 2 hijos.
+  •   Ocupación: Area Sales Manager en Levantina Seguros.
+  •   Contexto: Necesita un SUV de segunda mano fiable para llevar a los niños al
+      colegio y visitar clientes por toda la provincia. Su coche actual le está fallando
+      en viajes largos.
+  •   Comportamiento: Ha comprado y vendido varios coches, pero se arrepiente de
+      una compra pasada en la que aparecieron averías ocultas meses después. Odia
+      perder los sábados viendo coches; quiere un filtro claro de “sí/no”.
+  •   Objetivos: Comprar un coche duradero para uso familiar, negociar sin pagar de
+      más y minimizar el tiempo de visitas priorizando solo los mejores candidatos.
+  •   Frustraciones: Vendedores que ocultan daños; falta de conocimientos para
+      detectar piezas repintadas o desalineadas; miedo a los costes futuros de
+      mantenimiento (neumáticos, suspensión).
+Perfil 3: Nerea Aldazabal (Propietaria)
+  •   Datos demográficos: 41 años, Bilbao (España). Casada, con 2 hijos.
+  •   Ocupación: Customer Success Lead en Ekinza Telecom.
+  •   Contexto: Conduce un SEAT León diésel de 2014 del que depende totalmente
+      para la rutina escolar y su desplazamiento diario por el Gran Bilbao. Lleva un
+      Excel detallado de los gastos domésticos.
+  •   Objetivos:
+          o Mantener el coche fiable para no alterar la rutina familiar.
+          o Planificar y presupuestar el mantenimiento del próximo año sin
+              sorpresas.
+          o Tomar decisiones seguras si decide venderlo.
+  •   Frustraciones: No saber si hay problemas ocultos hasta que ocurre una avería
+      en un día de diario; estrés ante la ITV y la incertidumbre de los costes asociados.
+Perfil 4: Fabián Llorente (Propietario)
+   •   Datos demográficos: 58 años, Valladolid (España). Casado, sin hijos.
+   •   Ocupación: Facilities Supervisor en Bodega Campos de Duero.
+   •   Contexto: Tiene un VW Passat de 2012 y quiere estirarlo 3 o 4 años más hasta
+       su jubilación. Conduce habitualmente por la autovía A-62. Le gusta el bricolaje
+       en casa, pero evita meter mano al coche tras una mala experiencia.
+   •   Objetivos:
+           o Mantener el coche seguro para viajes largos y de trabajo.
+           o Presupuestar mantenimientos para no tocar sus ahorros inesperadamente.
+           o Decidir de forma informada si merece la pena cambiar de coche pronto.
+   •   Frustraciones: Miedo a quedarse tirado en la autovía por averías ocultas;
+       dificultad para saber si los presupuestos de reparación que le dan son justos;
+       estrés con la ITV.
+
+
+
+
+3. Escenarios de Uso
+Para ilustrar cómo las personas interactúan con las funcionalidades clave de Auto Check
+AI (basadas en los epics del sistema), se desarrollan los siguientes escenarios:
+
+Escenario 1: Leire negocia con datos reales (Visual Vehicle Scan
+& Vehicle Value Estimation)
+Leire ha encontrado un SUV compacto en Cantabria que encaja en su presupuesto.
+Antes de desplazarse, pide al vendedor que le pase la matrícula y el bastidor. Al llegar,
+utiliza el módulo Visual Vehicle Scan de la app. Guía la cámara de su móvil alrededor
+del coche, enfocando la carrocería, el interior y los bajos. En dos minutos, el módulo de
+AI Vehicle Evaluation le entrega un informe.
+La IA detecta que el paragolpes trasero y la aleta izquierda tienen un repintado reciente
+y que los neumáticos traseros están desgastados de forma irregular (posible fallo de
+alineación). Además, la herramienta de Vehicle Value Estimation tasa el coche en 1.200€
+menos de lo que pide el vendedor.
+
+Leire usa este informe objetivo para negociar: el vendedor acepta la rebaja al ver los
+datos de la IA, y Leire compra con la tranquilidad de conocer exactamente qué está
+adquiriendo.
+
+Escenario 2: Nerea planifica su presupuesto anual (Repair &
+Maintenance Forecasting)
+Es enero y Nerea está actualizando su Excel de gastos familiares. Su SEAT León acaba
+de cumplir 10 años. Abre Auto Check AI y selecciona su vehículo en el módulo de
+Vehicle Onboarding (donde ya tenía guardado su historial). Introduce el kilometraje
+actual y hace un escaneo rápido del motor y del cuadro de mandos con el móvil.
+
+El sistema cruza los datos con la base de datos de fabricantes y activa el Repair &
+Maintenance Forecasting. La app le avisa de que, por kilometraje y tiempo, este año le
+corresponde cambiar la correa de distribución y la bomba de agua, estimando un coste
+medio de 450€–550€ en talleres de su zona de Bilbao.
+
+Gracias a esta previsión, Nerea divide ese impacto económico en los próximos meses
+dentro de su presupuesto, evitando que la reparación suponga un agujero sorpresa en
+verano.
+
+Escenario 3: Fabián se adelanta a la inspección técnica (ITV Pre-
+Assessment)
+Fabián tiene la cita para la ITV de su Passat en dos semanas. Como usa el coche a diario
+por la autovía A-62, no puede permitirse un resultado desfavorable que inmovilice el
+vehículo. En su garaje, utiliza la función ITV Pre-Assessment.
+
+Sigue las instrucciones en pantalla para evaluar las luces, el estado visual de los discos
+de freno y hace una prueba de emisiones acústicas acercando el móvil al escape. La app
+le alerta con una notificación roja: un guardapolvos de la transmisión está visiblemente
+rajado en la imagen capturada, lo que supone un “Defecto Grave” automático en la ITV
+española.
+
+Auto Check AI genera un Comprehensive Vehicle Report que Fabián envía directamente
+por WhatsApp a su mecánico de confianza para pedir cita urgente, asegurando que
+pasará la ITV a la primera.
+Escenario 4: Héctor filtra y compara opciones rápidamente
+(Vehicle Comparison Tools)
+Héctor ha localizado tres SUV de segunda mano en internet que le interesan, pero no
+quiere sacrificar su sábado visitando coches que luego resulten ser un fraude. Para ganar
+tiempo, contacta con los tres vendedores y les pide que le envíen un vídeo breve del
+exterior, el interior y el motor en marcha, además de la matrícula.
+Con esos materiales, Héctor sube los vídeos al módulo Vehicle Comparison Tools de
+Auto Check AI. La IA procesa los archivos de forma asíncrona y, al cabo de unos
+minutos, genera un panel comparativo con indicadores de riesgo y una puntuación de
+salud por vehículo. El sistema señala que el “Coche A” presenta un sonido de motor
+irregular (posible fallo de inyectores) y que el “Coche C” muestra un desgaste severo en
+el volante que no encaja con los kilómetros declarados. En cambio, el “Coche B”
+obtiene una puntuación del 92%.
+Con esta comparativa, Héctor descarta el A y el C sin moverse del sofá y concierta una
+visita únicamente para el coche B, optimizando su tiempo libre y reduciendo el riesgo
+de una compra con averías ocultas.
+
+
+4. Análisis de Tareas Jerárquico (HTA)
+El siguiente HTA detalla el flujo completo de evaluación de un vehículo, integrando la
+captura de datos y el procesamiento de IA.
+
+   1. Uso integral de Auto Check AI para evaluación de estado y costes
+         1. Registro y Configuración del Vehículo (Vehicle Onboarding)
+                1. Iniciar sesión o crear perfil de usuario.
+                2. Escanear matrícula o documento de circulación (Ficha Técnica).
+                3. Validar datos extraídos por la IA (Marca, Modelo, Año,
+                    Combustible).
+                4. Seleccionar el objetivo principal (Comprar, Vender, Mantener,
+                    Preparar ITV).
+         2. Ejecución del Escaneo Visual (Visual Vehicle Scan)
+                1. Conceder permisos de cámara y micrófono a la app.
+                2. Escaneo Exterior:
+                       1. Seguir la guía de Realidad Aumentada (AR) para caminar
+                           en 360º alrededor del vehículo.
+                       2. Acercar la cámara a las cuatro ruedas (análisis de llantas y
+                           desgaste de neumáticos).
+                3. Escaneo Interior:
+                       1. Grabar estado de la tapicería y el salpicadero.
+                       2. Enfocar el cuadro de mandos con el motor encendido
+                           (detección de testigos de avería).
+                4. Captura de Audio (Opcional):
+                       1. Acercar el micrófono al vano motor y grabar 10 segundos
+                           al ralentí.
+         3. Procesamiento y Evaluación de IA (AI Vehicle Evaluation)
+                 1. [Sistema] Subir paquetes de imágenes/vídeo a la nube.
+                 2. [Sistema] Ejecutar modelos de visión artificial (detección de
+                     rasguños, desalineaciones de paneles, óxido).
+                 3. [Sistema] Ejecutar análisis comparativo de mercado en tiempo
+                     real.
+           4. Revisión de Resultados y Previsiones (Reporting & Forecasting)
+                 1. Consultar el Valor Estimado del Vehículo (Vehicle Value
+                     Estimation).
+                 2. Revisar la Pre-Evaluación de la ITV (ITV Pre-Assessment):
+                         1. Ver lista de fallos leves y graves detectados.
+                 3. Explorar la Previsión de Mantenimiento (Repair &
+                     Maintenance Forecasting):
+                         1. Visualizar estimación de vida útil de piezas de desgaste.
+                         2. Consultar rango de precios locales para reparaciones
+                            sugeridas.
+           5. Gestión y Acciones Post-Análisis
+                 1. Guardar informe en el historial del garaje virtual (History &
+                     Activity Log).
+                 2. Exportar el Comprehensive Vehicle Report en PDF.
+                 3. Compartir informe por email o aplicaciones de mensajería.
+
+
+5. Informe de Toma de Decisiones y Evolución del
+Concepto
+¿Cómo llegamos hasta Auto Check AI? Este proyecto no nació a la primera. Para llegar
+al concepto final, fue necesario iterar sobre el problema real a resolver. Al investigar a
+nuestros usuarios (Leire, Héctor, Nerea y Fabián), identificamos patrones claros: todos
+tropezaban con las mismas dificultades.
+
+   •   Falta de conocimientos de mecánica: muchas decisiones se toman por señales
+       superficiales (si el coche está limpio o si el vendedor “parece fiable”), lo que
+       aumenta el riesgo de estafas o averías ocultas.
+   •   Miedo al gasto imprevisto: preocupación por reparaciones inesperadas (por
+       ejemplo, una factura de 1.000€) o por un resultado desfavorable en la ITV que
+       deje el vehículo inmovilizado.
+   •   Limitación de tiempo: nadie quiere perder fines de semana completos yendo de
+       taller en taller o visitando coches de segunda mano que luego resultan ser un
+       fraude.
+
+5.1. Ideas exploradas y descartadas
+Alternativa 1: App de checklists y tutoriales
+Concepto: una guía interactiva que preguntara al usuario cuestiones como “¿De qué
+color es el humo del escape?” o “¿Notas desgaste irregular en las ruedas?”.
+Motivo del descarte: trasladaba el rol de diagnóstico al usuario. Si perfiles como Leire
+o Héctor no tienen conocimientos de coches, seguirían sintiéndose inseguros al
+responder, por lo que no se eliminaba el problema de raíz.
+
+Alternativa 2: “Uber” de mecánicos
+Concepto: una plataforma para contratar a un mecánico profesional de la ciudad que
+acompañara al usuario a revisar el coche antes de comprarlo.
+Motivo del descarte: aunque aportaba seguridad, era una solución cara (aprox. 100€
+por visita) y lenta. No encajaba con la necesidad de Héctor de filtrar varios anuncios en
+una tarde ni con la de Nerea de anticipar una ITV o planificar mantenimiento con bajo
+coste.
+
+5.2. El momento “clic”: así nació Auto Check AI
+Al dar forma al Elevator Pitch, se hizo evidente que la solución tenía que cumplir tres
+condiciones: ser instantánea, asequible y a prueba de novatos. En ese punto, la IA y
+la visión por ordenador encajaron de manera natural como tecnología habilitadora.
+
+Se decidió que el móvil debía actuar como sensor: el usuario no tiene que interpretar ni
+“opinar”, solo capturar evidencias con la cámara y el micrófono. La IA se encarga del
+diagnóstico, analizando señales como repintados, ruidos anómalos al ralentí o elementos
+deteriorados que podrían afectar a la seguridad o a la ITV.
+
+5.3. Apoyo de herramientas de IA durante el proceso
+Para construir y justificar el sistema, se utilizaron herramientas de Inteligencia Artificial
+como apoyo al proceso de diseño:
+
+   •   Userdoc: se empleó para aterrizar las frustraciones de los usuarios y convertirlas
+       en funcionalidades (epics). Por ejemplo, el “miedo a la inspección” de Fabián se
+       tradujo directamente en el módulo ITV Pre-Assessment, asegurando que el
+       diseño respondiera a necesidades reales y evitara funcionalidades prescindibles.
+   •   Gemini: se utilizó como apoyo de brainstorming para afinar el Elevator Pitch,
+       estructurar el Análisis de Tareas (HTA) y redactar escenarios de uso con
+       coherencia y realismo, manteniendo un tono cercano pero verosímil respecto a la
+       tecnología propuesta.
+
+En resumen, Auto Check AI es el resultado de concluir que no es viable exigir al usuario
+que aprenda mecánica ni que pague a un experto de forma recurrente. Mediante IA, se
+democratiza el diagnóstico para cumplir la promesa del proyecto: entender el estado del
+coche antes de que sea demasiado tarde.
+

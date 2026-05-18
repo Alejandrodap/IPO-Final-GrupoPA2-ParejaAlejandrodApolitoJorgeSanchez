@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>autocheck AI — Diagnóstico Inteligente de Vehículos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            base: '#0a0a0a',
+            surface: '#0f0f0f',
+            card: '#141414',
+            border: '#1e1e1e',
+            cyan: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="noise">
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ═══════════════ DYNAMIC ORB BACKGROUND ═══════════════ -->
+  <div id="orbContainer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute w-[500px] h-[500px] rounded-full opacity-[0.03] blur-[100px] bg-cyan-400" style="top:20%; left:15%; animation: orbFloat1 20s ease-in-out infinite;" id="orb1"></div>
+    <div class="absolute w-[400px] h-[400px] rounded-full opacity-[0.04] blur-[90px] bg-blue-500" style="top:60%; right:10%; animation: orbFloat2 25s ease-in-out infinite;" id="orb2"></div>
+    <div class="absolute w-[350px] h-[350px] rounded-full opacity-[0.025] blur-[80px] bg-violet-500" style="bottom:10%; left:40%; animation: orbFloat3 18s ease-in-out infinite;" id="orb3"></div>
+  </div>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/[0.04]">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-3">
+          <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <span class="text-white font-semibold text-lg tracking-tight">autocheck<span class="text-cyan-400">AI</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Funciones</a>
+        <a href="#scanner" class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Escáner</a>
+        <a href="#compare" class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Compara</a>
+        <a href="#pricing" class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Precios</a>
+        <a href="#pitch" class="text-sm text-neutral-400 hover:text-white transition-colors duration-300">Misión</a>
+        <a href="#" class="text-sm font-medium text-black bg-white hover:bg-neutral-200 px-5 py-2 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-white/10">Acceso anticipado</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white" aria-label="Menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 glass">
+      <div class="px-6 py-4 flex flex-col gap-3">
+        <a href="#features" class="text-sm text-neutral-400 py-2">Funciones</a>
+        <a href="#scanner" class="text-sm text-neutral-400 py-2">Escáner</a>
+        <a href="#compare" class="text-sm text-neutral-400 py-2">Compara</a>
+        <a href="#pricing" class="text-sm text-neutral-400 py-2">Precios</a>
+        <a href="#pitch" class="text-sm text-neutral-400 py-2">Misión</a>
+        <a href="#" class="text-sm font-medium text-center text-black bg-white px-5 py-2.5 rounded-full mt-2">Acceso anticipado</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center pt-16 overflow-hidden">
+    <!-- Hero background layers -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-cyan-500/[0.04] blur-[150px] pointer-events-none"></div>
+    <div class="absolute top-1/3 left-1/3 w-[400px] h-[400px] rounded-full bg-violet-500/[0.03] blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-48 bg-gradient-to-b from-transparent via-cyan-500/20 to-transparent"></div>
+
+    <!-- Horizontal grid lines -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.03]">
+      <div class="absolute inset-0" style="background-image: linear-gradient(rgba(34,211,238,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.3) 1px, transparent 1px); background-size: 80px 80px;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <!-- Badge -->
+      <div class="reveal inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-cyan-500/20 bg-cyan-500/[0.04] backdrop-blur-xl mb-10">
+        <div class="relative flex items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          <span class="absolute w-2 h-2 rounded-full bg-cyan-400 pulse-ring"></span>
+        </div>
+        <span class="text-xs font-medium text-cyan-400 tracking-widest uppercase">Motor de diagnóstico v3.0</span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="reveal stagger-1 text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] font-black tracking-[-0.03em] leading-[0.92] mb-8">
+        <span class="text-gradient-white">Conoce tu coche</span><br>
+        <span class="hero-gradient-animated">como nunca antes</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="reveal stagger-2 max-w-2xl mx-auto text-lg sm:text-xl text-neutral-400 leading-relaxed mb-12 font-light">
+        Escanea con la cámara. Analiza la documentación. Obtén un informe completo con <span class="text-white font-medium">valor real</span>, <span class="text-white font-medium">daños ocultos</span> y <span class="text-white font-medium">previsión ITV</span> en minutos.
+      </p>
+
+      <!-- CTAs -->
+      <div class="reveal stagger-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#" class="cta-glow text-black font-semibold px-10 py-4 rounded-full text-base z-10 flex items-center gap-2">
+          Solicitar acceso anticipado
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="#scanner" class="group flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-all duration-300 px-6 py-4 rounded-full border border-white/[0.06] hover:border-white/[0.15] hover:bg-white/[0.03]">
+          Ver escáner en acción
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Social proof -->
+      <div class="reveal stagger-4 mt-20 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-neutral-500">
+        <div class="flex -space-x-2.5">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 border-2 border-base ring-1 ring-black/50"></div>
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 border-2 border-base ring-1 ring-black/50"></div>
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 border-2 border-base ring-1 ring-black/50"></div>
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-base ring-1 ring-black/50"></div>
+          <div class="w-9 h-9 rounded-full bg-neutral-800/80 border-2 border-base ring-1 ring-black/50 flex items-center justify-center text-[10px] text-white font-semibold backdrop-blur">+2k</div>
+        </div>
+        <span>Más de <span class="text-white font-medium">2.400 profesionales</span> en lista de espera</span>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 scroll-indicator flex flex-col items-center gap-3">
+      <span class="text-[10px] text-neutral-600 tracking-[0.3em] uppercase font-medium">Scroll</span>
+      <div class="relative w-5 h-8 rounded-full border border-neutral-700">
+        <div class="absolute left-1/2 -translate-x-1/2 w-[3px] rounded-full bg-cyan-400/80" style="animation: scrollLine 2s ease-in-out infinite; top: 4px; height: 4px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PITCH STAGGERED NARRATIVE ═══════════════ -->
+  <section id="pitch" class="relative py-32 sm:py-40 px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <p class="reveal stagger-1 text-2xl sm:text-3xl md:text-4xl font-light text-neutral-500 leading-relaxed tracking-tight">
+        Hoy en día muchas personas
+      </p>
+      <p class="reveal stagger-2 text-2xl sm:text-3xl md:text-4xl font-semibold text-white leading-relaxed tracking-tight">
+        no conocen realmente el estado de su coche.
+      </p>
+      <p class="reveal stagger-3 text-2xl sm:text-3xl md:text-4xl font-light text-neutral-500 leading-relaxed tracking-tight">
+        Nuestra IA analiza tu vehículo en minutos:
+      </p>
+      <p class="reveal stagger-4 text-2xl sm:text-3xl md:text-4xl font-semibold text-gradient leading-relaxed tracking-tight">
+        grabando con el móvil y escaneando su documentación.
+      </p>
+      <div class="reveal stagger-5 pt-8">
+        <p class="text-lg sm:text-xl text-neutral-400 font-light max-w-2xl mx-auto leading-relaxed">
+          Genera informes de <span class="text-white font-medium">valor real</span>, <span class="text-white font-medium">daños ocultos</span>, <span class="text-white font-medium">previsión de ITV</span> y <span class="text-white font-medium">presupuestos de reparación</span>.
+        </p>
+      </div>
+      <p class="reveal stagger-6 text-xl sm:text-2xl text-neutral-400 font-light pt-6 italic">
+        Tu coche es la segunda cosa más cara que tienes...<br>
+        <span class="text-white not-italic font-semibold">entiéndelo antes de que sea tarde.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BENTO GRID ═══════════════ -->
+  <section id="features" class="relative py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section header -->
+      <div class="reveal text-center mb-20">
+        <p class="text-xs font-semibold text-cyan-400 tracking-[0.25em] uppercase mb-5">Funciones principales</p>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gradient-white">
+          Tres análisis.<br>Un diagnóstico completo.
+        </h2>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Card 1: IA Vision -->
+        <div class="reveal stagger-1 bento-card p-8 md:p-10 flex flex-col justify-between min-h-[440px]" data-tilt>
+          <div class="card-shine"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">IA Vision</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-8">
+              Graba un vídeo 360° alrededor de tu vehículo. Nuestra red neuronal detecta abolladuras, arañazos, corrosión y desgaste con precisión milimétrica.
+            </p>
+          </div>
+          <!-- Visual: scan -->
+          <div class="relative z-10 w-full h-36 rounded-xl bg-base/80 border border-white/[0.04] overflow-hidden">
+            <div class="scan-line"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-cyan-400/60 shadow-lg shadow-cyan-400/20"></div>
+                <span class="text-xs text-neutral-500 font-mono">Analizando superficie</span>
+                <span class="flex gap-0.5">
+                  <span class="w-1 h-1 rounded-full bg-cyan-400 dot-1"></span>
+                  <span class="w-1 h-1 rounded-full bg-cyan-400 dot-2"></span>
+                  <span class="w-1 h-1 rounded-full bg-cyan-400 dot-3"></span>
+                </span>
+              </div>
+            </div>
+            <svg class="absolute inset-0 w-full h-full opacity-[0.06]" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22d3ee" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid1)"/></svg>
+          </div>
+        </div>
+
+        <!-- Card 2: Document Scanner -->
+        <div class="reveal stagger-2 bento-card p-8 md:p-10 flex flex-col justify-between min-h-[440px]" data-tilt>
+          <div class="card-shine"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Document Scanner</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-8">
+              Escanea ficha técnica y permiso de circulación. Extraemos historial, kilometraje y datos clave para cruzarlos con bases oficiales.
+            </p>
+          </div>
+          <!-- Visual: document -->
+          <div class="relative z-10 w-full h-36 rounded-xl bg-base/80 border border-white/[0.04] p-4 flex flex-col justify-between">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-7 h-9 rounded bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center"><svg class="w-3 h-3 text-cyan-400/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></div>
+              <div class="flex-1 space-y-1.5">
+                <div class="h-1.5 w-3/4 bg-white/[0.06] rounded-full"></div>
+                <div class="h-1.5 w-1/2 bg-white/[0.04] rounded-full"></div>
+              </div>
+              <div class="text-[9px] text-cyan-400/50 font-mono">OCR</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between"><span class="text-[10px] text-neutral-600 font-mono">Marca</span><div class="h-1.5 w-16 bg-cyan-500/20 rounded-full"></div></div>
+              <div class="flex items-center justify-between"><span class="text-[10px] text-neutral-600 font-mono">Km</span><div class="h-1.5 w-12 bg-cyan-500/20 rounded-full"></div></div>
+              <div class="flex items-center justify-between"><span class="text-[10px] text-neutral-600 font-mono">ITV</span><div class="h-1.5 w-10 bg-emerald-500/25 rounded-full"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: ITV Predictor -->
+        <div class="reveal stagger-3 bento-card p-8 md:p-10 flex flex-col justify-between min-h-[440px]" data-tilt>
+          <div class="card-shine"></div>
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Predictor ITV</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-8">
+              Algoritmo predictivo que evalúa la probabilidad de superar la ITV. Incluye puntos de fallo, presupuesto y taller recomendado.
+            </p>
+          </div>
+          <!-- Visual: gauge -->
+          <div class="relative z-10 w-full h-36 rounded-xl bg-base/80 border border-white/[0.04] flex items-center justify-center gap-6 px-4">
+            <div class="flex flex-col items-center">
+              <div class="relative w-[68px] h-[68px]">
+                <svg class="w-[68px] h-[68px] -rotate-90" viewBox="0 0 68 68">
+                  <circle cx="34" cy="34" r="29" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="4"/>
+                  <circle cx="34" cy="34" r="29" fill="none" stroke="url(#gaugeGrad)" stroke-width="4" stroke-dasharray="182" stroke-dashoffset="40" stroke-linecap="round"/>
+                  <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+                </svg>
+                <span class="absolute inset-0 flex items-center justify-center text-base font-bold text-white">78<span class="text-xs text-neutral-500">%</span></span>
+              </div>
+              <span class="text-[9px] text-neutral-500 mt-2 font-semibold tracking-wider uppercase">Prob. éxito</span>
+            </div>
+            <div class="space-y-2.5 text-[11px]">
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow shadow-emerald-400/30"></span><span class="text-neutral-400 w-16">Luces</span><span class="text-emerald-400 font-medium">OK</span></div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow shadow-amber-400/30"></span><span class="text-neutral-400 w-16">Frenos</span><span class="text-amber-400 font-medium">Riesgo</span></div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow shadow-emerald-400/30"></span><span class="text-neutral-400 w-16">Emisiones</span><span class="text-emerald-400 font-medium">OK</span></div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow shadow-emerald-400/30"></span><span class="text-neutral-400 w-16">Dirección</span><span class="text-emerald-400 font-medium">OK</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ LIVE-ACTION AI SCANNER ═══════════════ -->
+  <section id="scanner" class="relative py-32 sm:py-40 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-xs font-semibold text-cyan-400 tracking-[0.25em] uppercase mb-5">Motor de visión artificial</p>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gradient-white">Escaneo en tiempo real</h2>
+      </div>
+
+      <!-- Scanner viewport -->
+      <div class="reveal relative max-w-3xl mx-auto rounded-3xl overflow-hidden border border-white/[0.06] bg-base/50 backdrop-blur-md shadow-2xl shadow-black/50">
+        <!-- Header bar -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.04]">
+          <div class="flex items-center gap-3">
+            <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+            <div class="w-3 h-3 rounded-full bg-amber-500/60"></div>
+            <div class="w-3 h-3 rounded-full bg-emerald-500/60"></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
+            <span class="text-xs font-mono text-cyan-400">LIVE SCAN</span>
+          </div>
+          <span class="text-[10px] font-mono text-neutral-600">autocheck v3.0.2</span>
+        </div>
+
+        <!-- Main scan area -->
+        <div class="relative h-[340px] sm:h-[400px] overflow-hidden bg-[#040404]">
+          <!-- Grid background -->
+          <svg class="absolute inset-0 w-full h-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="scanGrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="#22d3ee" stroke-width="0.3"/></pattern></defs><rect width="100%" height="100%" fill="url(#scanGrid)"/></svg>
+
+          <!-- Laser lines -->
+          <div class="laser-h" style="animation-delay: 0s;"></div>
+          <div class="laser-v" style="animation-delay: 1.5s;"></div>
+          <div class="scan-line"></div>
+
+          <!-- Corner brackets -->
+          <div class="absolute top-5 left-5 w-10 h-10 border-l-2 border-t-2 border-cyan-400/40 rounded-tl-lg"></div>
+          <div class="absolute top-5 right-5 w-10 h-10 border-r-2 border-t-2 border-cyan-400/40 rounded-tr-lg"></div>
+          <div class="absolute bottom-5 left-5 w-10 h-10 border-l-2 border-b-2 border-cyan-400/40 rounded-bl-lg"></div>
+          <div class="absolute bottom-5 right-5 w-10 h-10 border-r-2 border-b-2 border-cyan-400/40 rounded-br-lg"></div>
+
+          <!-- Car silhouette -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg class="w-48 sm:w-64 h-auto opacity-[0.08] text-white" viewBox="0 0 200 100" fill="currentColor">
+              <path d="M30 70c0-3.3 2.7-6 6-6h128c3.3 0 6 2.7 6 6v10c0 3.3-2.7 6-6 6H36c-3.3 0-6-2.7-6-6V70zm12-28l16-22c2.5-3.4 6.5-5.4 10.7-5.4h62.6c4.2 0 8.2 2 10.7 5.4l16 22H42z"/>
+              <circle cx="60" cy="86" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="140" cy="86" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <!-- Floating detection points with labels -->
+          <div class="absolute top-16 left-[15%] float" id="detect1">
+            <div class="relative">
+              <div class="w-3 h-3 rounded-full bg-amber-400/90 border border-amber-300 shadow-lg shadow-amber-400/40"></div>
+              <div class="absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 backdrop-blur-md" style="animation: labelFade 6s ease-in-out infinite;">
+                <span class="text-[10px] font-mono text-amber-400">Pintura: 94% original</span>
+              </div>
+            </div>
+          </div>
+          <div class="absolute top-[40%] right-[12%] float" style="animation-delay:1s;" id="detect2">
+            <div class="relative">
+              <div class="w-3 h-3 rounded-full bg-cyan-400/90 border border-cyan-300 shadow-lg shadow-cyan-400/40"></div>
+              <div class="absolute right-5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 backdrop-blur-md" style="animation: labelFade 6s ease-in-out 2s infinite;">
+                <span class="text-[10px] font-mono text-cyan-400">ITV: 284 días restantes</span>
+              </div>
+            </div>
+          </div>
+          <div class="absolute bottom-24 left-[28%] float" style="animation-delay:2s;" id="detect3">
+            <div class="relative">
+              <div class="w-3 h-3 rounded-full bg-emerald-400/90 border border-emerald-300 shadow-lg shadow-emerald-400/40"></div>
+              <div class="absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md" style="animation: labelFade 6s ease-in-out 4s infinite;">
+                <span class="text-[10px] font-mono text-emerald-400">Neumáticos: 5.1mm — OK</span>
+              </div>
+            </div>
+          </div>
+          <div class="absolute top-[55%] left-[55%] float" style="animation-delay:0.5s;">
+            <div class="relative">
+              <div class="w-3 h-3 rounded-full bg-amber-400/90 border border-amber-300 shadow-lg shadow-amber-400/40"></div>
+              <div class="absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 backdrop-blur-md" style="animation: labelFade 6s ease-in-out 3s infinite;">
+                <span class="text-[10px] font-mono text-amber-400">Microabolladura: 0.8cm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coordinate HUD -->
+          <div class="absolute bottom-4 left-5 flex items-center gap-4 text-[10px] font-mono text-neutral-600">
+            <span id="coordDisplay">X: 124.8 &nbsp;Y: 67.3</span>
+            <span class="text-neutral-700">|</span>
+            <span>RES: 1920×1080</span>
+            <span class="text-neutral-700">|</span>
+            <span class="text-cyan-500/60">30 FPS</span>
+          </div>
+          <div class="absolute top-5 left-1/2 -translate-x-1/2 text-[10px] font-mono text-neutral-600 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            MODELO: autocheck-NN-v3 &nbsp;|&nbsp; CONFIANZA: 97.2%
+          </div>
+        </div>
+
+        <!-- Bottom telemetry -->
+        <div class="px-6 py-5 border-t border-white/[0.04]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-neutral-400">Progreso de análisis</span>
+            <span class="text-xs text-cyan-400 font-mono font-semibold">78%</span>
+          </div>
+          <div class="w-full h-1.5 bg-white/[0.04] rounded-full overflow-hidden mb-4">
+            <div class="h-full bg-gradient-to-r from-cyan-500 to-cyan-400 rounded-full progress-bar shadow-sm shadow-cyan-400/30"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-amber-500/[0.04] border border-amber-500/10">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow shadow-amber-400/30"></span>
+              <span class="text-[11px] text-amber-400/90 font-mono">Microabolladura — puerta trasera dcha.</span>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-cyan-500/[0.04] border border-cyan-500/10">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow shadow-cyan-400/30"></span>
+              <span class="text-[11px] text-cyan-400/90 font-mono">Desgaste neumático del. — 4.2mm</span>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/10">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow shadow-emerald-400/30"></span>
+              <span class="text-[11px] text-emerald-400/90 font-mono">Carrocería posterior — Sin anomalías</span>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-amber-500/[0.04] border border-amber-500/10">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow shadow-amber-400/30"></span>
+              <span class="text-[11px] text-amber-400/90 font-mono">Pintura retocada — capó zona central</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BEFORE / AFTER COMPARISON ═══════════════ -->
+  <section id="compare" class="relative py-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-xs font-semibold text-cyan-400 tracking-[0.25em] uppercase mb-5">El antes y el después</p>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gradient-white">
+          Sin datos vs. Con autocheck
+        </h2>
+      </div>
+
+      <!-- Comparison slider -->
+      <div class="reveal comparison-container max-w-3xl mx-auto h-[400px] sm:h-[480px] border border-white/[0.06]" id="comparisonSlider">
+        <!-- BEFORE (left) -->
+        <div class="absolute inset-0 bg-[#060606] p-8 sm:p-12 flex flex-col justify-center">
+          <div class="max-w-xs">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/15 mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+              <span class="text-[10px] font-semibold text-red-400 tracking-wider uppercase">Sin autocheck</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white/60 mb-4">Oscuridad total</h3>
+            <div class="space-y-3 mb-8">
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-red-400/60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span class="text-sm text-neutral-500">No conoces el valor real</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-red-400/60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span class="text-sm text-neutral-500">Daños ocultos invisibles</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-red-400/60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span class="text-sm text-neutral-500">ITV a ciegas</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-red-400/60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span class="text-sm text-neutral-500">Presupuestos inflados</span>
+              </div>
+            </div>
+            <div class="text-6xl sm:text-7xl font-black text-white/[0.04] select-none">?</div>
+          </div>
+        </div>
+
+        <!-- AFTER (right) -->
+        <div class="comparison-after bg-[#060606] p-8 sm:p-12 flex flex-col justify-center items-end">
+          <div class="max-w-xs text-right">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/15 mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span class="text-[10px] font-semibold text-cyan-400 tracking-wider uppercase">Con autocheck</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4">Claridad absoluta</h3>
+            <div class="space-y-3 mb-8">
+              <div class="flex items-center gap-3 justify-end">
+                <span class="text-sm text-neutral-300">Valor de mercado preciso</span>
+                <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <div class="flex items-center gap-3 justify-end">
+                <span class="text-sm text-neutral-300">Mapa de daños completo</span>
+                <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <div class="flex items-center gap-3 justify-end">
+                <span class="text-sm text-neutral-300">Predicción ITV al 97%</span>
+                <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+              <div class="flex items-center gap-3 justify-end">
+                <span class="text-sm text-neutral-300">Presupuestos reales</span>
+                <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+              </div>
+            </div>
+            <div class="text-5xl sm:text-6xl font-black text-gradient select-none">97%</div>
+            <p class="text-[10px] text-neutral-600 mt-1">precisión de diagnóstico</p>
+          </div>
+        </div>
+
+        <!-- Handle -->
+        <div class="comparison-handle" id="compHandle"></div>
+        <!-- Labels -->
+        <div class="absolute bottom-4 left-4 text-[10px] font-mono text-neutral-600 tracking-wider uppercase z-20">Antes</div>
+        <div class="absolute bottom-4 right-4 text-[10px] font-mono text-cyan-500/60 tracking-wider uppercase z-20">Después</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SOCIAL PROOF / METRICS ═══════════════ -->
+  <section class="relative py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="reveal stagger-1 text-center p-10 rounded-3xl glass">
+          <p class="text-4xl sm:text-5xl font-bold text-gradient mb-3" id="counter1">€4.2M</p>
+          <p class="text-sm text-neutral-400">Valor de vehículos protegido</p>
+        </div>
+        <div class="reveal stagger-2 text-center p-10 rounded-3xl glass">
+          <p class="text-4xl sm:text-5xl font-bold text-white mb-3">2.4k+</p>
+          <p class="text-sm text-neutral-400">Usuarios en lista de espera</p>
+        </div>
+        <div class="reveal stagger-3 text-center p-10 rounded-3xl glass">
+          <p class="text-4xl sm:text-5xl font-bold text-white mb-3">97%</p>
+          <p class="text-sm text-neutral-400">Precisión en diagnóstico IA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PAIN POINT ═══════════════ -->
+  <section class="relative py-32 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="reveal relative bento-card p-10 sm:p-20 text-center overflow-hidden" data-tilt>
+        <div class="card-shine"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-500/[0.03] rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto mb-10">
+            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-8">
+            Tu coche es tu segunda<br>mayor inversión.<br>
+            <span class="hero-gradient-animated">No la dejes al azar.</span>
+          </h2>
+
+          <p class="max-w-xl mx-auto text-neutral-400 leading-relaxed mb-12 text-lg">
+            El <span class="text-white font-semibold">68%</span> de los compradores de segunda mano descubren problemas ocultos <span class="text-white font-medium">después</span> de la compra. autocheck AI te da la información que necesitas <span class="text-white font-medium">antes</span> de tomar decisiones.
+          </p>
+
+          <a href="#" class="cta-glow inline-flex items-center gap-2.5 text-black font-semibold px-10 py-5 rounded-full text-base z-10">
+            Protege tu inversión
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PLANES Y PRECIOS ═══════════════ -->
+  <section id="pricing" class="relative py-32 sm:py-40 px-6">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section header -->
+      <div class="reveal text-center mb-20">
+        <p class="text-xs font-semibold text-cyan-400 tracking-[0.25em] uppercase mb-5">Planes y precios</p>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gradient-white mb-6">
+          Elige tu nivel de diagnóstico
+        </h2>
+        <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+          Desde análisis puntuales hasta protección completa para tu flota. Sin compromisos ni letras pequeñas.
+        </p>
+      </div>
+
+      <!-- Pricing cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Plan Básico -->
+        <div class="reveal stagger-1 bento-card p-8 flex flex-col relative overflow-hidden" data-tilt>
+          <div class="card-shine"></div>
+          <div class="relative z-10 flex-1">
+            <div class="mb-6">
+              <span class="text-xs font-semibold text-neutral-500 tracking-wider uppercase">Básico</span>
+              <div class="flex items-baseline gap-1 mt-2">
+                <span class="text-4xl font-bold text-white">€9</span>
+                <span class="text-neutral-500 text-sm">/análisis</span>
+              </div>
+            </div>
+
+            <p class="text-neutral-400 text-sm mb-8 leading-relaxed">
+              Perfecto para compradores particulares que necesitan un diagnóstico antes de comprar.
+            </p>
+
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">1 análisis visual completo con IA</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Escaneo de documentación básica</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Informe de daños y valor estimado</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-neutral-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span class="text-neutral-500 text-sm">Predicción ITV no incluida</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-neutral-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span class="text-neutral-500 text-sm">Sin historial de mantenimiento</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#" class="block text-center text-sm font-semibold text-white border border-white/10 hover:border-white/20 hover:bg-white/[0.03] px-6 py-3.5 rounded-full transition-all duration-300">
+            Comprar análisis
+          </a>
+        </div>
+
+        <!-- Plan Pro (destacado) -->
+        <div class="reveal stagger-2 bento-card p-8 flex flex-col relative overflow-hidden border-cyan-500/30" data-tilt>
+          <div class="card-shine"></div>
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+          <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[300px] h-[200px] bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+
+          <div class="relative z-10 flex-1">
+            <div class="mb-6">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-xs font-semibold text-cyan-400 tracking-wider uppercase">Pro</span>
+                <span class="text-[10px] font-medium text-black bg-cyan-400 px-2 py-0.5 rounded-full">Popular</span>
+              </div>
+              <div class="flex items-baseline gap-1 mt-2">
+                <span class="text-4xl font-bold text-white">€29</span>
+                <span class="text-neutral-500 text-sm">/mes</span>
+              </div>
+            </div>
+
+            <p class="text-neutral-400 text-sm mb-8 leading-relaxed">
+              Ideal para propietarios que quieren monitorizar su vehículo de forma continua.
+            </p>
+
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm"><span class="text-white font-medium">5 análisis</span> visuales al mes</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Escaneo documental <span class="text-white font-medium">ilimitado</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm"><span class="text-white font-medium">Predicción ITV</span> con probabilidad de éxito</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Historial de <span class="text-white font-medium">1 vehículo</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Alertas de <span class="text-white font-medium">mantenimiento preventivo</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Soporte por email prioritario</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#" class="cta-glow block text-center text-sm font-semibold text-black px-6 py-3.5 rounded-full">
+            Comenzar prueba gratis
+          </a>
+        </div>
+
+        <!-- Plan Business -->
+        <div class="reveal stagger-3 bento-card p-8 flex flex-col relative overflow-hidden" data-tilt>
+          <div class="card-shine"></div>
+          <div class="relative z-10 flex-1">
+            <div class="mb-6">
+              <span class="text-xs font-semibold text-violet-400 tracking-wider uppercase">Business</span>
+              <div class="flex items-baseline gap-1 mt-2">
+                <span class="text-4xl font-bold text-white">€149</span>
+                <span class="text-neutral-500 text-sm">/mes</span>
+              </div>
+            </div>
+
+            <p class="text-neutral-400 text-sm mb-8 leading-relaxed">
+              Para concesionarios, talleres y flotas profesionales que necesitan escala.
+            </p>
+
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-violet-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Análisis <span class="text-white font-medium">ilimitados</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-violet-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Todas las funciones Pro incluidas</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-violet-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Gestión de <span class="text-white font-medium">hasta 50 vehículos</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-violet-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm"><span class="text-white font-medium">API</span> para integración con tu sistema</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-violet-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Informes personalizados con <span class="text-white font-medium">tu marca</span></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-violet-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span class="text-neutral-300 text-sm">Soporte dedicado 24/7</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#" class="block text-center text-sm font-semibold text-white border border-white/10 hover:border-violet-400/30 hover:bg-violet-500/[0.04] px-6 py-3.5 rounded-full transition-all duration-300">
+            Contactar ventas
+          </a>
+        </div>
+      </div>
+
+      <!-- FAQ o nota adicional -->
+      <div class="reveal mt-16 text-center">
+        <p class="text-neutral-500 text-sm">
+          ¿Necesitas más de 50 vehículos? <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-colors font-medium">Contáctanos para un plan Enterprise personalizado</a>
+        </p>
+      </div>
+
+      <!-- Garantía -->
+      <div class="reveal mt-10 flex items-center justify-center gap-3 text-neutral-500 text-sm">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        <span>Garantía de devolución de 14 días • Sin permanencia • Cancela cuando quieras</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="border-t border-white/[0.04] py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="md:col-span-2">
+          <a href="#" class="flex items-center gap-2.5 mb-5 group">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center transition-transform group-hover:scale-110">
+              <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <span class="text-white font-semibold text-lg tracking-tight">autocheck<span class="text-cyan-400">AI</span></span>
+          </a>
+          <p class="text-neutral-500 text-sm max-w-xs leading-relaxed mb-6">
+            Inteligencia artificial al servicio de tu tranquilidad. Diagnóstico automotriz profesional desde tu móvil.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#" class="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-neutral-500 hover:text-white hover:border-white/20 transition-all" aria-label="Twitter">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-neutral-500 hover:text-white hover:border-white/20 transition-all" aria-label="LinkedIn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/[0.06] flex items-center justify-center text-neutral-500 hover:text-white hover:border-white/20 transition-all" aria-label="GitHub">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-xs font-semibold text-neutral-300 tracking-wider uppercase mb-5">Producto</h5>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Funciones</a></li>
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Precios</a></li>
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Seguridad</a></li>
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">API</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-xs font-semibold text-neutral-300 tracking-wider uppercase mb-5">Empresa</h5>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Nosotros</a></li>
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Contacto</a></li>
+            <li><a href="#" class="text-sm text-neutral-500 hover:text-white transition-colors">Legal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-neutral-600">&copy; 2026 autocheck AI. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-6 text-xs text-neutral-600">
+          <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+          <a href="#" class="hover:text-white transition-colors">Términos</a>
+          <a href="#" class="hover:text-white transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+  <script>
+    // ── CUSTOM CURSOR ──
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      dot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Cursor hover effect on interactive elements
+    document.querySelectorAll('a, button, [data-tilt]').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+    });
+
+    // ── ORB PARALLAX (subtle mouse follow) ──
+    const orb1 = document.getElementById('orb1');
+    const orb2 = document.getElementById('orb2');
+    const orb3 = document.getElementById('orb3');
+    document.addEventListener('mousemove', (e) => {
+      const cx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const cy = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (orb1) orb1.style.translate = `${cx * 30}px ${cy * 20}px`;
+      if (orb2) orb2.style.translate = `${cx * -20}px ${cy * 25}px`;
+      if (orb3) orb3.style.translate = `${cx * 15}px ${cy * -15}px`;
+    });
+
+    // ── 3D TILT ON BENTO CARDS ──
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotateX = (y - 0.5) * -10;
+        const rotateY = (x - 0.5) * 10;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02,1.02,1.02)`;
+        // Update shine position
+        const shine = card.querySelector('.card-shine');
+        if (shine) {
+          shine.style.setProperty('--mouse-x', `${x * 100}%`);
+          shine.style.setProperty('--mouse-y', `${y * 100}%`);
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+        card.style.transition = 'transform 0.6s cubic-bezier(0.33,1,0.68,1)';
+      });
+      card.addEventListener('mouseenter', () => {
+        card.style.transition = 'transform 0.1s ease';
+      });
+    });
+
+    // ── SCROLL REVEAL (Intersection Observer with stagger) ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── MOBILE MENU ──
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ── COMPARISON SLIDER ──
+    const slider = document.getElementById('comparisonSlider');
+    const handle = document.getElementById('compHandle');
+    let isDragging = false;
+
+    function updateComparison(x) {
+      if (!slider) return;
+      const rect = slider.getBoundingClientRect();
+      let pct = ((x - rect.left) / rect.width) * 100;
+      pct = Math.max(5, Math.min(95, pct));
+      slider.querySelector('.comparison-after').style.clipPath = `inset(0 0 0 ${pct}%)`;
+      handle.style.left = `${pct}%`;
+    }
+
+    if (slider) {
+      slider.addEventListener('mousedown', (e) => { isDragging = true; updateComparison(e.clientX); });
+      document.addEventListener('mousemove', (e) => { if (isDragging) updateComparison(e.clientX); });
+      document.addEventListener('mouseup', () => { isDragging = false; });
+
+      slider.addEventListener('touchstart', (e) => { isDragging = true; updateComparison(e.touches[0].clientX); }, { passive: true });
+      document.addEventListener('touchmove', (e) => { if (isDragging) updateComparison(e.touches[0].clientX); }, { passive: true });
+      document.addEventListener('touchend', () => { isDragging = false; });
+
+      // Initial position
+      updateComparison(slider.getBoundingClientRect().left + slider.getBoundingClientRect().width * 0.5);
+    }
+
+    // ── COORDINATE TICKER ──
+    const coordDisplay = document.getElementById('coordDisplay');
+    if (coordDisplay) {
+      setInterval(() => {
+        const x = (Math.random() * 400).toFixed(1);
+        const y = (Math.random() * 300).toFixed(1);
+        coordDisplay.textContent = `X: ${x}  Y: ${y}`;
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AutoCheck - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#2b3134",
+                        "on-secondary": "#003543",
+                        "primary-container": "#00d1ff",
+                        "outline": "#859399",
+                        "on-primary-fixed": "#001f28",
+                        "on-primary": "#003543",
+                        "primary": "#a4e6ff",
+                        "secondary": "#9ccee2",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#dde3e7",
+                        "surface-container": "#1a2123",
+                        "primary-fixed-dim": "#4cd6ff",
+                        "tertiary-fixed-dim": "#ffba49",
+                        "on-secondary-fixed": "#001f28",
+                        "inverse-primary": "#00677f",
+                        "on-primary-container": "#00566a",
+                        "surface-container-lowest": "#080f12",
+                        "secondary-fixed": "#b7eaff",
+                        "surface-variant": "#2f3639",
+                        "on-tertiary-fixed": "#291800",
+                        "surface": "#0e1417",
+                        "secondary-container": "#144d5e",
+                        "on-secondary-container": "#8abdd0",
+                        "tertiary-fixed": "#ffddb1",
+                        "on-tertiary-container": "#6b4700",
+                        "secondary-fixed-dim": "#9ccee2",
+                        "on-surface": "#dde3e7",
+                        "on-tertiary": "#442b00",
+                        "on-surface-variant": "#bbc9cf",
+                        "surface-container-highest": "#2f3639",
+                        "surface-container-high": "#242b2e",
+                        "error": "#ffb4ab",
+                        "background": "#0e1417",
+                        "tertiary-container": "#feb127",
+                        "on-primary-fixed-variant": "#004e60",
+                        "on-background": "#dde3e7",
+                        "surface-dim": "#0e1417",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "primary-fixed": "#b7eaff",
+                        "surface-container-low": "#161d1f",
+                        "outline-variant": "#3c494e",
+                        "on-secondary-fixed-variant": "#144d5e",
+                        "surface-tint": "#4cd6ff",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffd59c",
+                        "surface-bright": "#333a3d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "24px": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+  <script src="app.js" defer></script>
+<style>
+        body { background-color: #0e1417; color: #dde3e7; font-family: 'Inter', sans-serif; }
+        .bento-card { background-color: #1a2123; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 24px; }
+        .glass-panel { backdrop-filter: blur(20px); background: rgba(26, 33, 35, 0.6); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="dark overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container app-screen" data-page="settings">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-xl docked full-width border-b border-white/10 flat no shadows flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-sm text-cyan-400">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>speed</span>
+<span class="text-xl font-black tracking-tighter uppercase font-inter tracking-tight">AutoCheck</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant flex items-center justify-center text-on-surface-variant cursor-pointer hover:text-cyan-300 transition-colors tap-target" data-action="profile-edit" type="button">
+<span class="material-symbols-outlined">person</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-margin max-w-7xl mx-auto">
+<!-- Main Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Hero Card: Profile -->
+<div class="bento-card md:col-span-12 p-lg flex flex-col md:flex-row items-center gap-lg relative overflow-hidden">
+<div class="absolute -right-20 -top-24 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="relative">
+<div class="w-24 h-24 rounded-full border-4 border-primary-container p-1">
+<div class="w-full h-full rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">person</span>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 w-8 h-8 bg-primary-container rounded-full flex items-center justify-center border-4 border-surface-container">
+<span class="material-symbols-outlined text-surface-container-lowest text-sm" style='font-variation-settings: "FILL" 1;'>verified</span>
+</div>
+</div>
+<div class="text-center md:text-left flex-1 relative">
+<div class="flex flex-col md:flex-row md:items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Configuración</h1>
+<span class="px-3 py-1 bg-primary-container/10 text-primary-container rounded-full font-label-sm text-label-sm border border-primary-container/20">Cuenta activa</span>
+</div>
+<p class="font-data-mono text-data-mono text-outline mt-1 uppercase">User ID: AC-8824</p>
+<p class="font-body-md text-on-surface mt-xs" data-user-name>Usuario</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-2 mt-sm">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-[10px] uppercase tracking-widest">Plan Demo</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-[10px] uppercase tracking-widest">Ultimo informe: hoy</span>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-end gap-3 relative">
+<div class="flex gap-2">
+<div class="px-3 py-2 bg-surface-container-high rounded-xl border border-outline-variant/30 text-center">
+<p class="text-[10px] uppercase text-outline">Informes</p>
+<p class="font-headline-md text-on-surface" data-settings-stat="reports">0</p>
+</div>
+<div class="px-3 py-2 bg-surface-container-high rounded-xl border border-outline-variant/30 text-center">
+<p class="text-[10px] uppercase text-outline">Alertas</p>
+<p class="font-headline-md text-tertiary" data-settings-stat="alerts">0</p>
+</div>
+</div>
+<button class="px-6 py-2 rounded-full border border-primary-container text-primary-container font-label-sm hover:bg-primary-container/5 transition-all tap-target" data-action="profile-edit" type="button">Editar Perfil</button>
+</div>
+</div>
+<!-- Account Management -->
+<div class="bento-card md:col-span-5 p-lg flex flex-col justify-between">
+<div>
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">manage_accounts</span> Gestión de Cuenta
+                    </h2>
+<div class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 mb-md">
+<p class="font-label-sm text-outline mb-1">Email de acceso</p>
+<p class="font-body-md text-body-md text-on-surface" data-user-email>usuario@autocheck.ai</p>
+</div>
+<div class="flex items-center justify-between py-sm border-b border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">face</span>
+<span class="font-body-md text-body-md">Seguridad Biométrica</span>
+</div>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20">
+<button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="biometric" data-setting-value="true" type="button">SI</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="biometric" data-setting-value="false" type="button">NO</button>
+</div>
+</div>
+<div class="flex items-center justify-between py-sm border-b border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">paid</span>
+<span class="font-body-md text-body-md">Moneda</span>
+</div>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20">
+<button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-currency="EUR" type="button">EUR</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-currency="USD" type="button">USD</button>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg py-3 rounded-full bg-primary-container text-surface-container-lowest font-headline-md text-sm hover:scale-[0.98] transition-all tap-target" data-action="logout" type="button">Cambiar Cuenta</button>
+</div>
+<!-- AI & Sensors Card -->
+<div class="bento-card md:col-span-7 p-lg">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">psychology</span> IA &amp; Sensores
+                </h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="space-y-md">
+<label class="font-label-sm text-outline">Modo de Captura</label>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-high border border-primary-container/50">
+<span class="font-body-md text-body-md text-on-surface">Diagnóstico profundo</span>
+<span class="material-symbols-outlined text-primary-container">radio_button_checked</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+<span class="font-body-md text-body-md text-outline">Modo rápido</span>
+<span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+<div class="space-y-md">
+<div class="p-md rounded-xl bg-surface-container-low border border-outline-variant/20">
+<p class="font-label-sm text-outline mb-2">Calibración Hardware</p>
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-emerald-400">
+<span class="material-symbols-outlined text-sm">videocam</span>
+<span class="text-[10px] font-bold">ACTIVE</span>
+</div>
+<div class="flex items-center gap-1 text-emerald-400">
+<span class="material-symbols-outlined text-sm">mic</span>
+<span class="text-[10px] font-bold">ACTIVE</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-outline">Procesamiento Local</span>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20">
+<button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="localProcessing" data-setting-value="true" type="button">SI</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="localProcessing" data-setting-value="false" type="button">NO</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Garage Inventory -->
+<div class="bento-card md:col-span-8 p-lg"><div class="flex justify-between items-center mb-md">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">garage</span> Inventario de Garaje
+                    </h2>
+</div>
+<div class="space-y-sm" id="settings-garage-list"></div></div>
+<!-- Preferencias -->
+<div class="bento-card md:col-span-4 p-lg">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">tune</span> Preferencias
+                </h2>
+<div class="space-y-md">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-outline">Alertas de mantenimiento</span>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20">
+<button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="maintenanceAlerts" data-setting-value="true" type="button">SI</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="maintenanceAlerts" data-setting-value="false" type="button">NO</button>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-outline">Recordatorios ITV</span>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20">
+<button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="itvReminders" data-setting-value="true" type="button">SI</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-setting="itvReminders" data-setting-value="false" type="button">NO</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Units -->
+<div class="bento-card md:col-span-4 p-lg">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">straighten</span> Unidades Técnicas
+                </h2>
+<div class="space-y-md">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-outline">Presión</span>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20"><button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="pressure" data-unit-value="BAR" type="button">BAR</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="pressure" data-unit-value="PSI" type="button">PSI</button></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-outline">Potencia</span>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20"><button class="px-2 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="power" data-unit-value="CV" type="button">CV</button>
+<button class="px-2 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="power" data-unit-value="KW" type="button">KW</button>
+<button class="px-2 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="power" data-unit-value="HP" type="button">HP</button></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-outline">Par Motor</span>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20"><button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="torque" data-unit-value="NM" type="button">NM</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="torque" data-unit-value="LBFT" type="button">LB-FT</button></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-outline">Distancia</span>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/20"><button class="px-3 py-1 bg-primary-container text-surface-container-lowest rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="distance" data-unit-value="KM" type="button">KM</button>
+<button class="px-3 py-1 text-outline rounded-md text-[10px] font-bold transition-colors tap-target" data-unit-group="distance" data-unit-value="MI" type="button">MILLAS</button></div>
+</div>
+</div>
+</div>
+<!-- Footer Section -->
+<div class="md:col-span-12 flex flex-col md:flex-row justify-between items-center gap-lg mt-xl py-lg border-t border-outline-variant/20">
+<div class="flex gap-lg">
+<a class="font-label-sm text-outline hover:text-primary transition-colors uppercase tracking-widest tap-target" href="legal.html">Legal</a>
+<a class="font-label-sm text-outline hover:text-primary transition-colors uppercase tracking-widest tap-target" href="privacidad.html">Privacidad</a>
+<span class="font-label-sm text-outline-variant uppercase tracking-widest">v.2.0.6</span>
+</div>
+<a class="px-xl py-md bg-primary-container text-surface-container-lowest font-headline-md text-sm rounded-full tracking-widest hover:scale-105 transition-transform tap-target" data-action="support" href="mailto:soporte@autocheck.ai">SOPORTE TÉCNICO</a>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="bg-neutral-950/90 backdrop-blur-lg docked full-width border-t border-white/10 flat no shadows fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden">
+<a class="flex flex-col items-center justify-center text-neutral-500 hover:text-neutral-300 hover:bg-white/5 transition-all rounded-xl px-3 py-1 nav-item tap-target" data-nav="dashboard" href="dashboard.html">
+<span class="material-symbols-outlined mb-xs">home</span>
+<span class="text-[10px] font-bold uppercase tracking-widest font-inter">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500 hover:text-neutral-300 hover:bg-white/5 transition-all rounded-xl px-3 py-1 nav-item tap-target" data-nav="garage" href="garaje.html">
+<span class="material-symbols-outlined mb-xs">directions_car</span>
+<span class="text-[10px] font-bold uppercase tracking-widest font-inter">Garage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500 hover:text-neutral-300 hover:bg-white/5 transition-all rounded-xl px-3 py-1 nav-item tap-target" data-nav="analysis" href="analisis.html">
+<span class="material-symbols-outlined mb-xs">troubleshoot</span>
+<span class="text-[10px] font-bold uppercase tracking-widest font-inter">Análisis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500 hover:text-neutral-300 hover:bg-white/5 transition-all rounded-xl px-3 py-1 nav-item tap-target" data-nav="settings" href="ajustes.html">
+<span class="material-symbols-outlined mb-xs" style='font-variation-settings: "FILL" 1;'>settings</span>
+<span class="text-[10px] font-bold uppercase tracking-widest font-inter">Settings</span>
+</a>
+</nav>
+<div class="modal-backdrop" id="profile-modal">
+<div class="modal">
+<div class="modal-header">
+<h3 class="font-headline-md text-headline-md text-on-surface">Editar perfil</h3>
+<button class="modal-close tap-target" id="close-profile-modal" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-md" id="profile-form">
+<label class="flex flex-col gap-xs text-sm text-on-surface-variant">Nombre
+<input class="bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface" name="name" required type="text" placeholder="Nombre de usuario"/>
+</label>
+<button class="bg-primary-container text-on-primary font-bold uppercase tracking-widest rounded-full py-3 tap-target" type="submit">Guardar cambios</button>
+</form>
+</div>
+</div>
+</body></html>

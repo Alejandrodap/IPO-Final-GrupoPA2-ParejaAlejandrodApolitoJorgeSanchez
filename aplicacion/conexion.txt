@@ -1,0 +1,38 @@
+# AutoCheck Final Prototype Map (Updated)
+
+## Navigation Structure
+- **Home (Dashboard):** {{DATA:SCREEN:SCREEN_45}}
+- **Garage (Mi Garaje):** {{DATA:SCREEN:SCREEN_13}}
+- **Scan (Captura IA):** {{DATA:SCREEN:SCREEN_92}}
+- **Settings (Ajustes):** {{DATA:SCREEN:SCREEN_42}}
+
+## Detailed Analysis Flows (Direct Links)
+- **Tesla Model 3 Analysis:** {{DATA:SCREEN:SCREEN_14}}
+- **Toyota RAV4 Analysis:** {{DATA:SCREEN:SCREEN_98}}
+- **BMW M4 Analysis:** {{DATA:SCREEN:SCREEN_74}}
+- **Audi Q7 Analysis:** {{DATA:SCREEN:SCREEN_59}}
+
+## Interaction Logic
+1. **Global Bottom Nav:**
+   - Home icon -> {{DATA:SCREEN:SCREEN_45}}
+   - Car icon -> {{DATA:SCREEN:SCREEN_13}}
+   - Scan icon -> {{DATA:SCREEN:SCREEN_92}}
+   - Settings icon -> {{DATA:SCREEN:SCREEN_42}}
+
+2. **Dashboard / Garage -> Specific Analysis:**
+   - Clicking on the **Tesla Model 3** card -> Links to {{DATA:SCREEN:SCREEN_14}}
+   - Clicking on the **Toyota RAV4** card -> Links to {{DATA:SCREEN:SCREEN_98}}
+   - Clicking on the **BMW M4** card -> Links to {{DATA:SCREEN:SCREEN_74}}
+   - Clicking on the **Audi Q7** card -> Links to {{DATA:SCREEN:SCREEN_59}}
+
+3. **Report Interactions (Dynamic):**
+   - Buttons for 'Agendar Reparación' and 'Descargar PDF' provide visual feedback as defined in the functional components.
+
+4. **Settings Toggles:**
+   - Unit selectors (Bar/PSI, kW/HP) are fully interactive and change state on click.
+
+## Design System
+- **Theme:** Kinetic Precision ({{DATA:DESIGN_SYSTEM:DESIGN_SYSTEM_1}})
+- **Background:** #0E1417
+- **Accent:** #00D1FF
+- **Typography:** Inter
